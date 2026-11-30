@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mohammad Kashif Rather — Networking Engineer, Cybersecurity Expert, Embedded Systems</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#07060b',
+              surface: '#100e18',
+              card: '#13111f',
+              border: '#232038',
+              'border-bright': '#3b3558',
+              purple: '#8b5cf6',
+              'purple-glow': 'rgba(139, 92, 246, 0.18)',
+              rose: '#f43f5e',
+              cyan: '#06b6d4',
+              emerald: '#10b981',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: {
+            'pulse-slow': 'pulse 3.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'spin-slow': 'spin 18s linear infinite',
+            'shimmer': 'shimmer 2.2s infinite',
+          },
+          keyframes: {
+            shimmer: {
+              '100%': { transform: 'translateX(100%)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: CustomStyles -->
+<style data-purpose="custom-grid-and-effects">
+    /* Subtle Engineering Grid Background */
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(139, 92, 246, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
+    }
+    
+    .bg-radial-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.12) 0%, rgba(7, 6, 11, 0) 70%);
+    }
+
+    /* Custom Terminal Cursor */
+    .terminal-caret {
+      display: inline-block;
+      width: 0.55em;
+      height: 1.15em;
+      vertical-align: -0.15em;
+      background-color: #8b5cf6;
+      animation: blink 1s steps(2, start) infinite;
+    }
+
+    @keyframes blink {
+      to { visibility: hidden; }
+    }
+
+    /* Glow Cards */
+    .glow-hover {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glow-hover:hover {
+      border-color: rgba(139, 92, 246, 0.5);
+      box-shadow: 0 0 25px -5px rgba(139, 92, 246, 0.25);
+    }
+
+    /* Venture Executive Borders */
+    .venture-card {
+      position: relative;
+      background: #100e18;
+      transition: all 0.3s ease;
+    }
+    .venture-card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.4), rgba(244, 63, 94, 0.3), transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07060b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232038;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8b5cf6;
+    }
+  </style>
+<!-- END: CustomStyles -->
+</head>
+<body class="bg-brand-bg text-slate-300 font-sans antialiased selection:bg-brand-purple selection:text-white relative overflow-x-hidden min-h-screen">
+<!-- BEGIN: ScrollProgressBar -->
+<div class="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-brand-rose via-brand-purple to-brand-cyan z-50 transition-all duration-75" id="scroll-progress" style="width: 0%;"></div>
+<!-- END: ScrollProgressBar -->
+<!-- BEGIN: MainHeader -->
+<header class="fixed top-0 left-0 w-full z-40 bg-brand-bg/80 backdrop-blur-md border-b border-brand-border/60">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+<!-- Terminal Brand Logo -->
+<a class="font-mono text-sm tracking-wider font-semibold text-slate-100 flex items-center space-x-2 group" href="#">
+<span class="inline-block w-2.5 h-2.5 rounded-sm bg-brand-rose group-hover:scale-110 transition-transform"></span>
+<span class="text-brand-purple">~/</span><span>kashif</span>
+<span class="text-xs px-2 py-0.5 rounded bg-brand-purple/10 text-brand-purple border border-brand-purple/20 ml-2 hidden sm:inline-block">NSOC // LAB</span>
+</a>
+<!-- Desktop Navigation -->
+<nav class="hidden md:flex items-center space-x-1 font-mono text-xs text-slate-400" id="desktop-nav">
+<a class="px-3 py-1.5 rounded hover:text-white transition-colors relative nav-link" href="#about"><span class="text-brand-purple">01.</span> About</a>
+<a class="px-3 py-1.5 rounded hover:text-white transition-colors relative nav-link" href="#expertise"><span class="text-brand-purple">02.</span> Expertise</a>
+<a class="px-3 py-1.5 rounded hover:text-white transition-colors relative nav-link" href="#work"><span class="text-brand-purple">03.</span> Work</a>
+<a class="px-3 py-1.5 rounded hover:text-white transition-colors relative nav-link" href="#builds"><span class="text-brand-purple">04.</span> Builds</a>
+<a class="px-3 py-1.5 rounded hover:text-white transition-colors relative nav-link" href="#ventures"><span class="text-brand-purple">05.</span> Ventures</a>
+<a class="px-3 py-1.5 rounded hover:text-white transition-colors relative nav-link" href="#skills"><span class="text-brand-purple">06.</span> Skills</a>
+<a class="px-3 py-1.5 rounded hover:text-white transition-colors relative nav-link" href="#journey"><span class="text-brand-purple">07.</span> Trajectory</a>
+</nav>
+<!-- Direct Contact CTA -->
+<div class="flex items-center space-x-3">
+<a class="hidden sm:inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full border border-brand-rose/40 hover:border-brand-rose text-slate-200 text-xs font-mono bg-brand-rose/5 transition-all hover:bg-brand-rose/10" href="#contact">
+<span class="w-1.5 h-1.5 rounded-full bg-brand-rose animate-ping"></span>
+<span>Contact</span>
+</a>
+<!-- Mobile Drawer Toggle -->
+<button aria-label="Toggle navigation" class="md:hidden p-2 rounded text-slate-400 hover:text-white" id="mobile-toggle" type="button">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
+</button>
+</div>
+</div>
+<!-- Mobile Drawer Menu -->
+<div class="hidden md:hidden bg-brand-surface/95 border-b border-brand-border px-4 py-5 space-y-3 font-mono text-sm" id="mobile-menu">
+<a class="block py-1 hover:text-brand-purple" href="#about"><span class="text-brand-purple">01.</span> About</a>
+<a class="block py-1 hover:text-brand-purple" href="#expertise"><span class="text-brand-purple">02.</span> Expertise</a>
+<a class="block py-1 hover:text-brand-purple" href="#work"><span class="text-brand-purple">03.</span> Work</a>
+<a class="block py-1 hover:text-brand-purple" href="#builds"><span class="text-brand-purple">04.</span> Builds</a>
+<a class="block py-1 hover:text-brand-purple" href="#ventures"><span class="text-brand-purple">05.</span> Ventures</a>
+<a class="block py-1 hover:text-brand-purple" href="#skills"><span class="text-brand-purple">06.</span> Skills</a>
+<a class="block py-1 hover:text-brand-purple" href="#journey"><span class="text-brand-purple">07.</span> Trajectory</a>
+<a class="inline-block mt-2 text-xs py-1.5 px-4 rounded bg-brand-rose/20 text-brand-rose border border-brand-rose/40" href="#contact">Connect Direct</a>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- Global Engineering Grid & Atmospheric Glow -->
+<div class="fixed inset-0 bg-grid pointer-events-none -z-10 opacity-70"></div>
+<div class="fixed top-0 left-1/2 -translate-x-1/2 w-[850px] h-[450px] bg-brand-purple/10 rounded-full blur-[140px] pointer-events-none -z-10"></div>
+<main>
+<!-- BEGIN: HeroSection -->
+<section class="relative pt-28 pb-16 md:pt-40 md:pb-24 border-b border-brand-border/60 overflow-hidden" data-purpose="hero-section">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Status Bar Badge -->
+<div class="inline-flex items-center space-x-2.5 px-3 py-1.5 rounded-full border border-brand-border bg-brand-surface/70 text-slate-400 font-mono text-xs mb-8">
+<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+<span>SYS_READY: Srinagar, Jammu &amp; Kashmir (34.0837° N, 74.7973° E)</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left Column: Core Identity & Narrative -->
+<div class="lg:col-span-7 space-y-6">
+<div class="font-mono text-xs text-brand-purple tracking-widest uppercase">$ run kashif_rather.sh --verbose</div>
+<h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
+              Mohammad <br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-purple via-pink-400 to-brand-rose">Kashif Rather</span>
+</h1>
+<!-- Interactive Identity Typewriter -->
+<div class="font-mono text-lg sm:text-2xl text-slate-200 font-medium min-h-[36px] flex items-center">
+<span class="text-brand-purple" id="typewriter-text">Networking Engineer</span><span class="terminal-caret"></span>
+</div>
+<p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl font-light">
+              Engineer. Founder. Bare-metal security, embedded reverse engineering, and sovereign self-hosted infrastructure. Specializing in hardware exploitation, deterministic packet routing, and network defense architectures.
+            </p>
+<!-- Supporting Credentials Strip -->
+<div class="p-4 rounded-lg bg-brand-surface border border-brand-border font-mono text-xs text-slate-400 space-y-1.5">
+<p><span class="text-brand-rose font-semibold">Chairman &amp; CEO</span> at <a class="text-slate-200 underline decoration-brand-purple hover:text-white" href="https://zykashpharma.com" rel="noopener noreferrer" target="_blank">Zykash Pharmaceuticals</a></p>
+<p><span class="text-brand-purple font-semibold">B.Tech CSE</span> (Class of 2027), University of Kashmir</p>
+<p><span class="text-slate-500">Focus:</span> Low-level firmware mitigation &amp; sovereign hardware nodes</p>
+</div>
+<!-- Action CTAs -->
+<div class="flex flex-wrap gap-4 pt-2">
+<a class="px-6 py-3 rounded bg-brand-purple hover:bg-brand-purple/90 text-white font-mono text-xs tracking-wider font-semibold transition-all duration-200 shadow-lg shadow-brand-purple/25 flex items-center space-x-2" href="#work">
+<span>VIEW SELECTED WORK</span>
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</a>
+<a class="px-6 py-3 rounded border border-brand-border bg-brand-surface hover:bg-brand-card text-slate-300 font-mono text-xs tracking-wider transition-all duration-200 hover:border-slate-500" href="#contact">
+<span>CONTACT TERMINAL</span>
+</a>
+</div>
+<!-- Fast Terminal Link Row -->
+<div class="pt-4 flex items-center space-x-6 text-xs font-mono text-slate-400">
+<span class="text-slate-600">// CONNECT:</span>
+<a class="hover:text-brand-purple transition-colors" href="https://github.com" rel="noopener noreferrer" target="_blank">GitHub</a>
+<a class="hover:text-brand-purple transition-colors" href="https://linkedin.com" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+<a class="hover:text-brand-rose transition-colors" href="mailto:kashifrather54@gmail.com">Email</a>
+</div>
+</div>
+<!-- Right Column: Interactive Canvas & HUD Photo/Node Card -->
+<div class="lg:col-span-5 relative flex justify-center">
+<!-- Canvas Topology Overlay -->
+<div class="w-full max-w-md aspect-square relative rounded-2xl bg-brand-surface border border-brand-border p-3 overflow-hidden shadow-2xl glow-hover">
+<!-- Realtime Interactive Node Canvas -->
+<canvas class="absolute inset-0 w-full h-full pointer-events-auto" data-purpose="interactive-node-canvas" id="hero-topology"></canvas>
+<!-- Central HUD Identity Terminal -->
+<div class="relative z-10 w-full h-full border border-brand-border/60 rounded-xl bg-brand-bg/75 backdrop-blur-sm p-5 flex flex-col justify-between pointer-events-none">
+<div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+<span class="flex items-center space-x-1.5">
+<span class="w-2 h-2 rounded-full bg-brand-purple animate-ping"></span>
+<span class="text-slate-300">NODE_01 :: KASHIF</span>
+</span>
+<span>REV 2.827 // SRM</span>
+</div>
+<!-- Central Visualizer Anchor -->
+<div class="my-auto text-center relative py-6">
+<div class="mx-auto w-24 h-24 rounded-full border border-dashed border-brand-purple/60 flex items-center justify-center relative animate-spin-slow">
+<div class="w-16 h-16 rounded-full border border-brand-rose/40"></div>
+</div>
+<!-- Center Core Avatar Glyph -->
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-12 h-12 rounded-full bg-brand-purple/20 border border-brand-purple flex items-center justify-center font-mono text-brand-purple font-bold text-lg shadow-inner">
+                      KR
+                    </div>
+</div>
+<div class="mt-4 font-mono text-xs text-white font-semibold tracking-wide">Kashif Rather</div>
+<div class="text-[10px] font-mono text-slate-400">Systems &amp; Security Lead</div>
+<div class="text-[9px] font-mono text-slate-500">Univ. of Kashmir · '27</div>
+</div>
+<!-- Floating Peripheral HUD Chips -->
+<div class="grid grid-cols-2 gap-2 text-[10px] font-mono">
+<div class="p-1.5 rounded bg-brand-card/90 border border-brand-border text-slate-300">
+<span class="text-slate-500 block text-[8px]">SPECIALTY</span>
+                    Firmware &amp; Kernels
+                  </div>
+<div class="p-1.5 rounded bg-brand-card/90 border border-brand-border text-slate-300">
+<span class="text-slate-500 block text-[8px]">EXECUTIVE</span>
+                    Zykash Pharma
+                  </div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-brand-border/40 text-[9px] font-mono text-slate-500">
+<span>FPGA / ARM / LINUX</span>
+<span class="text-emerald-400">ONLINE // 60 FPS</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: AboutSection -->
+<section class="py-20 border-b border-brand-border/60" data-purpose="about-section" id="about">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="font-mono text-xs text-brand-purple tracking-widest uppercase mb-2">// 01. about</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<div class="lg:col-span-6 space-y-6">
+<h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-snug">
+              Securing and connecting systems, <br/>
+<span class="text-brand-purple">from silicon to servers.</span>
+</h2>
+<div class="space-y-4 text-slate-400 text-sm sm:text-base leading-relaxed font-light">
+<p>
+                I am a 22-year-old computer science engineer based in Srinagar, Kashmir, pursuing my B.Tech at the University of Kashmir (Class of 2027). My technical focus centers on bare-metal systems, embedded firmware reverse engineering, network security, and sovereign self-hosted infrastructure.
+              </p>
+<p>
+                Beyond raw code, I balance technical precision with commercial enterprise as the Chairman &amp; CEO of <strong class="text-slate-200 font-medium">Zykash Pharmaceuticals</strong> and co-founder of <strong class="text-slate-200 font-medium">Chinar Roots</strong>. I thrive at the collision point of low-level machine execution and long-term organizational architecture.
+              </p>
+</div>
+</div>
+<!-- Fact Blocks Strip -->
+<div class="lg:col-span-6 flex flex-col justify-center space-y-4">
+<div class="p-5 rounded-lg bg-brand-surface border border-brand-border hover:border-brand-purple/40 transition-colors glow-hover">
+<div class="flex items-center justify-between mb-2">
+<span class="font-mono text-xs text-brand-purple">01 // ACADEMIC &amp; ORIGIN</span>
+<span class="text-xs font-mono text-slate-500">2023 — 2027</span>
+</div>
+<h3 class="text-base font-semibold text-white">University of Kashmir, B.Tech CSE</h3>
+<p class="text-xs text-slate-400 mt-1 font-mono">Studying Computer Science and Engineering in Srinagar. Deep-diving into operating system internals, computer networks, and microprocessors.</p>
+</div>
+<div class="p-5 rounded-lg bg-brand-surface border border-brand-border hover:border-brand-purple/40 transition-colors glow-hover">
+<div class="flex items-center justify-between mb-2">
+<span class="font-mono text-xs text-brand-rose">02 // LEADERSHIP</span>
+<span class="text-xs font-mono text-brand-rose uppercase">Exec</span>
+</div>
+<h3 class="text-base font-semibold text-white">Chairman &amp; CEO at Zykash Pharmaceuticals</h3>
+<p class="text-xs text-slate-400 mt-1 font-mono">Directing pharmaceutical enterprise operations, supply strategy, and technological modernization at age 22.</p>
+</div>
+<div class="p-5 rounded-lg bg-brand-surface border border-brand-border hover:border-brand-purple/40 transition-colors glow-hover">
+<div class="flex items-center justify-between mb-2">
+<span class="font-mono text-xs text-cyan-400">03 // CORE DISCIPLINE</span>
+<span class="text-xs font-mono text-slate-500">LAB</span>
+</div>
+<h3 class="text-base font-semibold text-white">Embedded, Security &amp; Self-Hosted Mesh</h3>
+<p class="text-xs text-slate-400 mt-1 font-mono">Hands-on flashing of proprietary telco CPEs, porting Linux/OpenWrt to locked ARM hardware, and maintaining private homelab clusters.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: AboutSection -->
+<!-- BEGIN: ExpertiseSection -->
+<section class="py-20 border-b border-brand-border/60" data-purpose="expertise-panels" id="expertise">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="font-mono text-xs text-brand-purple tracking-widest uppercase mb-3">// 02. core technical pillars</div>
+<h2 class="text-3xl font-bold text-white mb-10">Architectural Expertise</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Pillar 01: Networking Engineering -->
+<div class="p-6 rounded-xl bg-brand-surface border border-brand-border flex flex-col justify-between glow-hover group">
+<div>
+<div class="w-12 h-12 rounded-lg bg-brand-purple/10 border border-brand-purple/30 flex items-center justify-center text-brand-purple mb-5 group-hover:scale-105 transition-transform">
+<!-- SVG Network Topology Icon -->
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+</svg>
+</div>
+<span class="font-mono text-xs text-brand-purple">PILLAR 01</span>
+<h3 class="text-xl font-bold text-white mt-1 mb-3">Networking Engineering</h3>
+<p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-6 font-light">
+                Enterprise routing topologies, custom OpenWrt firmware integration, VLAN isolation, low-latency traffic steering, and high-availability self-hosted homelabs.
+              </p>
+</div>
+<ul class="font-mono text-xs text-slate-300 space-y-2 border-t border-brand-border/60 pt-4">
+<li class="flex items-center space-x-2"><span class="text-brand-purple">›</span><span>BGP / OSPF / WireGuard Mesh</span></li>
+<li class="flex items-center space-x-2"><span class="text-brand-purple">›</span><span>OpenWrt Custom Kernel Builds</span></li>
+<li class="flex items-center space-x-2"><span class="text-brand-purple">›</span><span>VLAN Trunking &amp; Zero-Trust LAN</span></li>
+</ul>
+</div>
+<!-- Pillar 02: Cybersecurity -->
+<div class="p-6 rounded-xl bg-brand-surface border border-brand-border flex flex-col justify-between glow-hover group">
+<div>
+<div class="w-12 h-12 rounded-lg bg-brand-rose/10 border border-brand-rose/30 flex items-center justify-center text-brand-rose mb-5 group-hover:scale-105 transition-transform">
+<!-- SVG Shield / Intrusion Icon -->
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+</svg>
+</div>
+<span class="font-mono text-xs text-brand-rose">PILLAR 02</span>
+<h3 class="text-xl font-bold text-white mt-1 mb-3">Cybersecurity &amp; OSINT</h3>
+<p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-6 font-light">
+                Offensive &amp; defensive security tooling, network intrusion detection systems (NIDS), packet inspection, steganographic cryptosystems, and automated intelligence correlation.
+              </p>
+</div>
+<ul class="font-mono text-xs text-slate-300 space-y-2 border-t border-brand-border/60 pt-4">
+<li class="flex items-center space-x-2"><span class="text-brand-rose">›</span><span>eBPF Traffic Anomaly Engines</span></li>
+<li class="flex items-center space-x-2"><span class="text-brand-rose">›</span><span>OSINT Surface Mapping Engines</span></li>
+<li class="flex items-center space-x-2"><span class="text-brand-rose">›</span><span>Steganography &amp; Symmetric Ciphers</span></li>
+</ul>
+</div>
+<!-- Pillar 03: Embedded Systems -->
+<div class="p-6 rounded-xl bg-brand-surface border border-brand-border flex flex-col justify-between glow-hover group">
+<div>
+<div class="w-12 h-12 rounded-lg bg-cyan-400/10 border border-cyan-400/30 flex items-center justify-center text-cyan-400 mb-5 group-hover:scale-105 transition-transform">
+<!-- SVG Microchip / Silicon Icon -->
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+</svg>
+</div>
+<span class="font-mono text-xs text-cyan-400">PILLAR 03</span>
+<h3 class="text-xl font-bold text-white mt-1 mb-3">Embedded Systems</h3>
+<p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-6 font-light">
+                Hardware hacking, serial bus extraction (UART/JTAG/SPI), locked bootloader exploitation, Armbian Linux porting on ARM TV boxes, and ESP32 telemetry hardware.
+              </p>
+</div>
+<ul class="font-mono text-xs text-slate-300 space-y-2 border-t border-brand-border/60 pt-4">
+<li class="flex items-center space-x-2"><span class="text-cyan-400">›</span><span>U-Boot / NAND Flash Memory Dumping</span></li>
+<li class="flex items-center space-x-2"><span class="text-cyan-400">›</span><span>UART / JTAG Hardware Interfacing</span></li>
+<li class="flex items-center space-x-2"><span class="text-cyan-400">›</span><span>Bare-metal C &amp; MicroPython Drivers</span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- END: ExpertiseSection -->
+<!-- BEGIN: BentoWorkSection -->
+<section class="py-20 border-b border-brand-border/60" data-purpose="featured-bento-grid" id="work">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+<div>
+<div class="font-mono text-xs text-brand-purple tracking-widest uppercase mb-2">// 03. selected work</div>
+<h2 class="text-3xl sm:text-4xl font-bold text-white">Featured Engineering</h2>
+</div>
+<p class="font-mono text-xs text-slate-400 mt-2 md:mt-0">
+            Bento archive of security frameworks, OSINT reconnaissance engines, flashed telecom silicon, and enterprise deployments.
+          </p>
+</div>
+<!-- Bento Grid Container -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Bento Card 1: AEGISNET (Hero 7 cols) -->
+<article class="lg:col-span-7 rounded-2xl bg-brand-surface border border-brand-border p-7 flex flex-col justify-between glow-hover relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-80 h-80 bg-brand-purple/10 rounded-full blur-3xl pointer-events-none group-hover:bg-brand-purple/20 transition-all"></div>
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded bg-brand-rose/10 text-brand-rose border border-brand-rose/20 text-xs font-mono">
+<span class="w-1.5 h-1.5 rounded-full bg-brand-rose animate-pulse"></span>
+<span>ACTIVE PROTOCOL</span>
+</span>
+<span class="font-mono text-xs text-slate-500">PROJ_01 // SEC</span>
+</div>
+<h3 class="text-2xl font-bold text-white group-hover:text-brand-purple transition-colors">AEGISNET</h3>
+<p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                Next-generation automated network intrusion defense matrix and traffic anomaly detection node designed for low-latency network border isolation. Monitors kernel sockets directly via eBPF probes, dropping malicious synchronized floods before socket ingestion.
+              </p>
+<!-- Tech Chips -->
+<div class="flex flex-wrap gap-2 mt-5 font-mono text-xs">
+<span class="px-2 py-1 rounded bg-brand-card text-slate-300 border border-brand-border">C / C++</span>
+<span class="px-2 py-1 rounded bg-brand-card text-slate-300 border border-brand-border">eBPF</span>
+<span class="px-2 py-1 rounded bg-brand-card text-slate-300 border border-brand-border">Packet Inspection</span>
+<span class="px-2 py-1 rounded bg-brand-card text-slate-300 border border-brand-border">Zero-Trust</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-6 mt-6 border-t border-brand-border/60">
+<span class="text-xs font-mono text-slate-500">DEFENSIVE CYBERSECURITY</span>
+<a class="inline-flex items-center space-x-1 text-xs font-mono text-brand-purple hover:underline" href="https://github.com" rel="noopener noreferrer" target="_blank">
+<span>View on GitHub</span>
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</a>
+</div>
+</article>
+<!-- Bento Card 2: EYE OSINT (5 cols) -->
+<article class="lg:col-span-5 rounded-2xl bg-brand-surface border border-brand-border p-7 flex flex-col justify-between glow-hover relative group">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded bg-brand-purple/10 text-brand-purple border border-brand-purple/20 text-xs font-mono">
+<span>RECON TOOL</span>
+</span>
+<span class="font-mono text-xs text-slate-500">PROJ_02</span>
+</div>
+<h3 class="text-2xl font-bold text-white group-hover:text-brand-purple transition-colors">EYE OSINT</h3>
+<p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                Advanced Open-Source Intelligence gathering framework for digital surface mapping, identity correlation, and footprint reconnaissance across high-entropy datasets.
+              </p>
+<div class="flex flex-wrap gap-2 mt-5 font-mono text-xs">
+<span class="px-2 py-1 rounded bg-brand-card text-slate-300 border border-brand-border">Python</span>
+<span class="px-2 py-1 rounded bg-brand-card text-slate-300 border border-brand-border">OSINT</span>
+<span class="px-2 py-1 rounded bg-brand-card text-slate-300 border border-brand-border">API Harvest</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-6 mt-6 border-t border-brand-border/60">
+<span class="text-xs font-mono text-slate-500">INTELLIGENCE</span>
+<a class="inline-flex items-center space-x-1 text-xs font-mono text-brand-purple hover:underline" href="https://github.com" rel="noopener noreferrer" target="_blank">
+<span>Source</span>
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</a>
+</div>
+</article>
+<!-- Bento Card 3: Homelab Cluster (4 cols) -->
+<article class="lg:col-span-4 rounded-2xl bg-brand-surface border border-brand-border p-6 flex flex-col justify-between glow-hover">
+<div>
+<div class="flex items-center justify-between mb-3 text-xs font-mono">
+<span class="text-emerald-400">24/7 PRODUCTION</span>
+<span class="text-slate-500">PROJ_03</span>
+</div>
+<h3 class="text-xl font-bold text-white">Homelab Cluster</h3>
+<p class="text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed font-light">
+                Sovereign high-availability multi-node virtualization cluster hosting encrypted private storage, VPN tunnels, Pi-hole, and automated DNS routing.
+              </p>
+<div class="flex flex-wrap gap-1.5 mt-4 font-mono text-[11px]">
+<span class="px-2 py-0.5 rounded bg-brand-card border border-brand-border">Proxmox VE</span>
+<span class="px-2 py-0.5 rounded bg-brand-card border border-brand-border">Docker</span>
+<span class="px-2 py-0.5 rounded bg-brand-card border border-brand-border">WireGuard</span>
+<span class="px-2 py-0.5 rounded bg-brand-card border border-brand-border">ZFS</span>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-brand-border/60 flex items-center justify-between font-mono text-xs">
+<span class="text-slate-500">INFRASTRUCTURE</span>
+<span class="text-emerald-400 font-mono">99.98% UPTIME</span>
+</div>
+</article>
+<!-- Bento Card 4: Wajeeha AI (4 cols) -->
+<article class="lg:col-span-4 rounded-2xl bg-brand-surface border border-brand-border p-6 flex flex-col justify-between glow-hover">
+<div>
+<div class="flex items-center justify-between mb-3 text-xs font-mono">
+<span class="text-brand-purple">AI LAB</span>
+<span class="text-slate-500">PROJ_04 // INTELLIGENCE</span>
+</div>
+<h3 class="text-xl font-bold text-white">Wajeeha AI</h3>
+<p class="text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed font-light">
+                Specialized machine intelligence copilot engineered for automated biomedical synthesis, localized language comprehension, and contextual knowledge extraction.
+              </p>
+<div class="flex flex-wrap gap-1.5 mt-4 font-mono text-[11px]">
+<span class="px-2 py-0.5 rounded bg-brand-card border border-brand-border">PyTorch</span>
+<span class="px-2 py-0.5 rounded bg-brand-card border border-brand-border">FastAPI</span>
+<span class="px-2 py-0.5 rounded bg-brand-card border border-brand-border">Transformers</span>
+<span class="px-2 py-0.5 rounded bg-brand-card border border-brand-border">Vector Embeddings</span>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-brand-border/60 flex items-center justify-between font-mono text-xs">
+<span class="text-slate-500">NEURAL ARCHITECTURES</span>
+<a class="text-brand-purple hover:underline" href="https://github.com" rel="noopener noreferrer" target="_blank">View on GitHub ↗</a>
+</div>
+</article>
+<!-- Bento Card 5: JioAirFiber to OpenWrt (4 cols) -->
+<article class="lg:col-span-4 rounded-2xl bg-brand-surface border border-brand-border p-6 flex flex-col justify-between glow-hover">
+<div>
+<div class="flex items-center justify-between mb-3 text-xs font-mono">
+<span class="text-brand-rose">HARDWARE MOD</span>
+<span class="text-slate-500">PROJ_05 // EMBEDDED</span>
+</div>
+<h3 class="text-xl font-bold text-white">JioAirFiber to OpenWrt</h3>
+<p class="text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed font-light">
+                Low-level reverse engineering of locked proprietary JioAirFiber 5G CPE hardware, bypassing secure boot constraints to deploy full OpenWrt router firmware with root shell access.
+              </p>
+<div class="flex flex-wrap gap-1.5 mt-4 font-mono text-[11px]">
+<span class="px-2 py-0.5 rounded bg-brand-card border border-brand-border">OpenWrt</span>
+<span class="px-2 py-0.5 rounded bg-brand-card border border-brand-border">U-Boot</span>
+<span class="px-2 py-0.5 rounded bg-brand-card border border-brand-border">UART / SPI Flash</span>
+<span class="px-2 py-0.5 rounded bg-brand-card border border-brand-border">MIPS / ARM</span>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-brand-border/60 flex items-center justify-between font-mono text-xs">
+<span class="text-slate-500">HARDWARE HACKING</span>
+<a class="text-brand-rose hover:underline" href="https://github.com" rel="noopener noreferrer" target="_blank">Writeup &amp; Code ↗</a>
+</div>
+</article>
+<!-- Bento Card 6: Jio STB to Armbian Linux (12 cols FULL BANNER) -->
+<article class="lg:col-span-12 rounded-2xl bg-brand-surface border border-brand-border p-7 glow-hover relative overflow-hidden">
+<div class="absolute -right-20 -bottom-20 w-96 h-96 bg-brand-purple/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+<div class="lg:col-span-8 space-y-3">
+<div class="flex items-center space-x-2 text-xs font-mono">
+<span class="px-2.5 py-0.5 rounded bg-cyan-400/10 text-cyan-400 border border-cyan-400/20">FIRMWARE REVERSE</span>
+<span class="text-slate-500">PROJ_06 // EMBEDDED</span>
+</div>
+<h3 class="text-2xl font-bold text-white">Jio STB to Armbian Linux</h3>
+<p class="text-slate-400 text-sm leading-relaxed max-w-3xl">
+                  Repurposed restricted Amlogic SoC Android TV set-top boxes into headless Armbian Linux mini-servers for edge compute, DNS ad-blocking, and micro-Kubernetes nodes. Bypassed OEM cryptographic locks via masked clock pin-shorting and custom Device Tree Blobs (DTB).
+                </p>
+<div class="flex flex-wrap gap-2 pt-2 font-mono text-xs">
+<span class="px-2.5 py-1 rounded bg-brand-card border border-brand-border text-slate-300">Armbian Linux</span>
+<span class="px-2.5 py-1 rounded bg-brand-card border border-brand-border text-slate-300">Device Tree (DTB)</span>
+<span class="px-2.5 py-1 rounded bg-brand-card border border-brand-border text-slate-300">eMMC Flashing</span>
+<span class="px-2.5 py-1 rounded bg-brand-card border border-brand-border text-slate-300">Amlogic</span>
+</div>
+</div>
+<!-- Animated Signal Trace Visual Indicator -->
+<div class="lg:col-span-4 flex flex-col justify-between h-full border-t lg:border-t-0 lg:border-l border-brand-border/60 lg:pl-6 pt-4 lg:pt-0">
+<div class="font-mono text-xs text-slate-400 space-y-1.5">
+<div class="flex justify-between"><span>Clock Pin Mod:</span> <span class="text-emerald-400">PASSED</span></div>
+<div class="flex justify-between"><span>Kernel State:</span> <span class="text-emerald-400">Armbian 6.6 LTS</span></div>
+<div class="flex justify-between"><span>Deployment:</span> <span class="text-brand-purple">Edge Node</span></div>
+</div>
+<div class="pt-6">
+<a class="w-full inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded bg-brand-card border border-brand-border hover:border-brand-purple text-xs font-mono text-slate-200 transition-colors" href="https://github.com" rel="noopener noreferrer" target="_blank">
+<span>GitHub Repo</span>
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- END: BentoWorkSection -->
+<!-- BEGIN: MoreBuildsSection -->
+<section class="py-20 border-b border-brand-border/60" data-purpose="compact-repositories-list" id="builds">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="font-mono text-xs text-brand-purple tracking-widest uppercase mb-2">// 04. more builds</div>
+<h2 class="text-3xl font-bold text-white mb-8">Compact Hardware &amp; Security Repositories</h2>
+<div class="divide-y divide-brand-border/60 border-y border-brand-border/60 font-mono text-xs">
+<!-- Repository 1 -->
+<div class="py-4.5 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-brand-surface/50 px-2 transition-colors">
+<div class="flex items-center space-x-4">
+<span class="text-brand-rose">01</span>
+<div>
+<a class="text-sm font-semibold text-white hover:text-brand-purple transition-colors" href="https://github.com" rel="noopener noreferrer" target="_blank">Pulse</a>
+<p class="text-slate-400 font-sans text-xs mt-0.5">Lightweight real-time telemetry daemon and system vital monitor for embedded ARM nodes.</p>
+</div>
+</div>
+<div class="flex items-center space-x-4 text-slate-500 pl-8 md:pl-0">
+<span class="text-slate-400">Rust / WebSockets</span>
+<a class="text-brand-purple hover:underline" href="https://github.com" rel="noopener noreferrer" target="_blank">v1.2 // Open Source</a>
+</div>
+</div>
+<!-- Repository 2 -->
+<div class="py-4.5 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-brand-surface/50 px-2 transition-colors">
+<div class="flex items-center space-x-4">
+<span class="text-brand-rose">02</span>
+<div>
+<a class="text-sm font-semibold text-white hover:text-brand-purple transition-colors" href="https://github.com" rel="noopener noreferrer" target="_blank">GPS Tracker</a>
+<p class="text-slate-400 font-sans text-xs mt-0.5">Self-contained cellular + GPS telemetry board built with ESP32 and Quectel LTE modules for cold-chain fleet logging.</p>
+</div>
+</div>
+<div class="flex items-center space-x-4 text-slate-500 pl-8 md:pl-0">
+<span class="text-slate-400">ESP-IDF / C++ / MQTT</span>
+<a class="text-cyan-400 hover:underline" href="https://github.com" rel="noopener noreferrer" target="_blank">Hardware Schematics</a>
+</div>
+</div>
+<!-- Repository 3 -->
+<div class="py-4.5 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-brand-surface/50 px-2 transition-colors">
+<div class="flex items-center space-x-4">
+<span class="text-brand-rose">03</span>
+<div>
+<a class="text-sm font-semibold text-white hover:text-brand-purple transition-colors" href="https://github.com" rel="noopener noreferrer" target="_blank">DeauthGuard</a>
+<p class="text-slate-400 font-sans text-xs mt-0.5">802.11 management frame monitor detecting deauthentication attacks and Evil Twin rogue access points in real-time.</p>
+</div>
+</div>
+<div class="flex items-center space-x-4 text-slate-500 pl-8 md:pl-0">
+<span class="text-slate-400">MicroPython / Raw Promiscuous</span>
+<a class="text-brand-rose hover:underline" href="https://github.com" rel="noopener noreferrer" target="_blank">Cybersecurity</a>
+</div>
+</div>
+<!-- Repository 4 -->
+<div class="py-4.5 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-brand-surface/50 px-2 transition-colors">
+<div class="flex items-center space-x-4">
+<span class="text-brand-rose">04</span>
+<div>
+<a class="text-sm font-semibold text-white hover:text-brand-purple transition-colors" href="https://github.com" rel="noopener noreferrer" target="_blank">StegoCrypt</a>
+<p class="text-slate-400 font-sans text-xs mt-0.5">Cryptographic steganography tool embedding AES-256 encrypted payloads inside raw audio and lossless image frequency coefficients.</p>
+</div>
+</div>
+<div class="flex items-center space-x-4 text-slate-500 pl-8 md:pl-0">
+<span class="text-slate-400">Python / NumPy / Cryptography</span>
+<a class="text-brand-purple hover:underline" href="https://github.com" rel="noopener noreferrer" target="_blank">Security Lab</a>
+</div>
+</div>
+<!-- Repository 5 -->
+<div class="py-4.5 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-brand-surface/50 px-2 transition-colors">
+<div class="flex items-center space-x-4">
+<span class="text-brand-rose">05</span>
+<div>
+<a class="text-sm font-semibold text-white hover:text-brand-purple transition-colors" href="https://github.com" rel="noopener noreferrer" target="_blank">NetProbe</a>
+<p class="text-slate-400 font-sans text-xs mt-0.5">Asynchronous subnet scanner and service banner grabber with automated CVE fingerprint cross-referencing.</p>
+</div>
+</div>
+<div class="flex items-center space-x-4 text-slate-500 pl-8 md:pl-0">
+<span class="text-slate-400">Go / Async Sockets</span>
+<a class="text-emerald-400 hover:underline" href="https://github.com" rel="noopener noreferrer" target="_blank">Active Tool</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: MoreBuildsSection -->
+<!-- BEGIN: VenturesSection -->
+<section class="py-20 border-b border-brand-border/60" data-purpose="executive-ventures" id="ventures">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="font-mono text-xs text-brand-rose tracking-widest uppercase mb-2">// 05. executive ventures</div>
+<h2 class="text-3xl sm:text-4xl font-bold text-white mb-3">Enterprises &amp; Ventures</h2>
+<p class="text-slate-400 text-sm max-w-2xl mb-12">
+          Distinct from laboratory research, these entities represent commercial execution, enterprise governance, and heritage preservation across Jammu &amp; Kashmir.
+        </p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Venture 1: Zykash Pharmaceuticals -->
+<div class="venture-card p-8 rounded-2xl shadow-xl flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="inline-flex items-center space-x-2 text-xs font-mono text-brand-rose">
+<span class="w-2 h-2 rounded-full bg-brand-rose"></span>
+<span>PHARMACEUTICAL ENTERPRISE</span>
+</span>
+<span class="text-xs font-mono text-slate-500">CHAIRMAN &amp; CEO</span>
+</div>
+<h3 class="text-2xl font-bold text-white">Zykash Pharmaceuticals</h3>
+<div class="text-xs font-mono text-brand-purple mt-1 mb-4">Mohammad Kashif Rather — Chairman &amp; Chief Executive Officer</div>
+<p class="text-slate-400 text-sm leading-relaxed mb-6 font-light">
+                Leading pharmaceutical supply operations, ethical formulation distribution, and tech-driven inventory tracking across healthcare institutions. Overseeing executive governance, regulatory compliance, and strategic expansion.
+              </p>
+</div>
+<div class="pt-6 border-t border-brand-border/60 flex items-center justify-between">
+<div class="text-xs font-mono text-slate-400">
+<span class="block text-[10px] text-slate-500">CORPORATE STATUS</span>
+                Active Corporation
+              </div>
+<a class="px-4 py-2 rounded bg-brand-card border border-brand-border hover:border-brand-rose text-xs font-mono text-white transition-colors flex items-center space-x-2" href="https://zykashpharma.com" rel="noopener noreferrer" target="_blank">
+<span>zykashpharma.com</span>
+<svg class="w-3.5 h-3.5 text-brand-rose" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</a>
+</div>
+</div>
+<!-- Venture 2: Chinar Roots -->
+<div class="venture-card p-8 rounded-2xl shadow-xl flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="inline-flex items-center space-x-2 text-xs font-mono text-brand-purple">
+<span class="w-2 h-2 rounded-full bg-brand-purple"></span>
+<span>COMMERCE &amp; HERITAGE</span>
+</span>
+<span class="text-xs font-mono text-slate-500">VENTURE</span>
+</div>
+<h3 class="text-2xl font-bold text-white">Chinar Roots</h3>
+<div class="text-xs font-mono text-slate-400 mt-1 mb-4">Co-Founder &amp; Strategic Director</div>
+<p class="text-slate-400 text-sm leading-relaxed mb-6 font-light">
+                Dedicated to authentic regional heritage curation, artisanal provenance verification, and bringing organic Kashmir craftsmanship directly to global collectors through transparent supply chains.
+              </p>
+</div>
+<div class="pt-6 border-t border-brand-border/60 flex items-center justify-between">
+<div class="text-xs font-mono text-slate-400">
+<span class="block text-[10px] text-slate-500">HEADQUARTERS</span>
+                Srinagar, Kashmir
+              </div>
+<span class="text-xs font-mono text-slate-400">Sector: Heritage Commerce</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: VenturesSection -->
+<!-- BEGIN: SkillsSection -->
+<section class="py-20 border-b border-brand-border/60" data-purpose="skills-matrix" id="skills">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="font-mono text-xs text-brand-purple tracking-widest uppercase mb-2">// 06. technical competencies</div>
+<h2 class="text-3xl font-bold text-white mb-12">Engineered Capabilities</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Category 1 -->
+<div class="p-6 rounded-xl bg-brand-surface border border-brand-border">
+<h3 class="text-sm font-bold font-mono text-white mb-4 flex items-center space-x-2">
+<span class="w-2 h-2 rounded-full bg-brand-purple"></span>
+<span>EMBEDDED SYSTEMS</span>
+</h3>
+<div class="space-y-2 font-mono text-xs text-slate-300">
+<div class="p-2 rounded bg-brand-card/60 border border-brand-border/60">Microcontroller Firmware (C/C++)</div>
+<div class="p-2 rounded bg-brand-card/60 border border-brand-border/60">ARM Cortex-M &amp; ESP32 / ESP-IDF</div>
+<div class="p-2 rounded bg-brand-card/60 border border-brand-border/60">UART, I2C, SPI, JTAG Debugging</div>
+<div class="p-2 rounded bg-brand-card/60 border border-brand-border/60">U-Boot Bootloader Recovery</div>
+<div class="p-2 rounded bg-brand-card/60 border border-brand-border/60">OpenWrt / Armbian Board Brings</div>
+</div>
+</div>
+<!-- Category 2 -->
+<div class="p-6 rounded-xl bg-brand-surface border border-brand-border">
+<h3 class="text-sm font-bold font-mono text-white mb-4 flex items-center space-x-2">
+<span class="w-2 h-2 rounded-full bg-brand-rose"></span>
+<span>SECURITY &amp; NETWORKING</span>
+</h3>
+<div class="space-y-2 font-mono text-xs text-slate-300">
+<div class="p-2 rounded bg-brand-card/60 border border-brand-border/60">Network Packet Analysis (Wireshark)</div>
+<div class="p-2 rounded bg-brand-card/60 border border-brand-border/60">OSINT Methodology &amp; Footprinting</div>
+<div class="p-2 rounded bg-brand-card/60 border border-brand-border/60">Wireless 802.11 Auditing</div>
+<div class="p-2 rounded bg-brand-card/60 border border-brand-border/60">iptables, nftables &amp; Firewalls</div>
+<div class="p-2 rounded bg-brand-card/60 border border-brand-border/60">Applied Steganography &amp; Crypto</div>
+</div>
+</div>
+<!-- Category 3 -->
+<div class="p-6 rounded-xl bg-brand-surface border border-brand-border">
+<h3 class="text-sm font-bold font-mono text-white mb-4 flex items-center space-x-2">
+<span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+<span>INFRASTRUCTURE</span>
+</h3>
+<div class="space-y-2 font-mono text-xs text-slate-300">
+<div class="p-2 rounded bg-brand-card/60 border border-brand-border/60">Self-Hosted Linux Clusters</div>
+<div class="p-2 rounded bg-brand-card/60 border border-brand-border/60">Proxmox VE Hypervisors</div>
+<div class="p-2 rounded bg-brand-card/60 border border-brand-border/60">Docker &amp; Container Orchestration</div>
+<div class="p-2 rounded bg-brand-card/60 border border-brand-border/60">WireGuard &amp; Tailscale Meshes</div>
+<div class="p-2 rounded bg-brand-card/60 border border-brand-border/60">ZFS Pools &amp; Redundant Storage</div>
+</div>
+</div>
+<!-- Category 4 -->
+<div class="p-6 rounded-xl bg-brand-surface border border-brand-border">
+<h3 class="text-sm font-bold font-mono text-white mb-4 flex items-center space-x-2">
+<span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+<span>WEB &amp; BACKEND</span>
+</h3>
+<div class="space-y-2 font-mono text-xs text-slate-300">
+<div class="p-2 rounded bg-brand-card/60 border border-brand-border/60">Python (AsyncIO, FastAPI)</div>
+<div class="p-2 rounded bg-brand-card/60 border border-brand-border/60">Go Network Daemons</div>
+<div class="p-2 rounded bg-brand-card/60 border border-brand-border/60">RESTful APIs &amp; WebSocket Buses</div>
+<div class="p-2 rounded bg-brand-card/60 border border-brand-border/60">PostgreSQL &amp; Redis</div>
+<div class="p-2 rounded bg-brand-card/60 border border-brand-border/60">Semantic HTML/CSS &amp; Modern JS</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: SkillsSection -->
+<!-- BEGIN: TimelineTrajectorySection -->
+<section class="py-20 border-b border-brand-border/60" data-purpose="timeline-trajectory" id="journey">
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="font-mono text-xs text-brand-purple tracking-widest uppercase mb-2">// 07. chronography</div>
+<h2 class="text-3xl font-bold text-white mb-12">Timeline &amp; Trajectory</h2>
+<!-- Vertical Timeline Container -->
+<div class="relative border-l-2 border-brand-border ml-4 sm:ml-32 space-y-12 pb-6">
+<!-- Timeline Node 1 -->
+<div class="relative pl-8 group">
+<div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-bg border-2 border-brand-purple group-hover:bg-brand-purple transition-colors"></div>
+<span class="hidden sm:block absolute -left-36 top-1 text-xs font-mono text-brand-purple font-medium">2023 — 2027 (EXP)</span>
+<div class="text-xs font-mono text-brand-purple sm:hidden mb-1">2023 — 2027 (EXP)</div>
+<h3 class="text-lg font-bold text-white">B.Tech in Computer Science &amp; Engineering</h3>
+<p class="text-xs font-mono text-slate-400 mt-1">University of Kashmir, Srinagar. Core subjects: Operating Systems, Computer Architecture, Data Structures, Cryptography.</p>
+</div>
+<!-- Timeline Node 2 -->
+<div class="relative pl-8 group">
+<div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-bg border-2 border-brand-rose group-hover:bg-brand-rose transition-colors"></div>
+<span class="hidden sm:block absolute -left-36 top-1 text-xs font-mono text-brand-rose font-medium">EXECUTIVE LEAD</span>
+<div class="text-xs font-mono text-brand-rose sm:hidden mb-1">EXECUTIVE LEAD</div>
+<h3 class="text-lg font-bold text-white">Chairman &amp; CEO at Zykash Pharmaceuticals</h3>
+<p class="text-xs font-mono text-slate-400 mt-1">Directing commercial operations, distributor partnerships, medical logistics, and automated enterprise tracking systems.</p>
+</div>
+<!-- Timeline Node 3 -->
+<div class="relative pl-8 group">
+<div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-bg border-2 border-brand-purple group-hover:bg-brand-purple transition-colors"></div>
+<span class="hidden sm:block absolute -left-36 top-1 text-xs font-mono text-slate-400">RESEARCH &amp; SYSTEMS</span>
+<div class="text-xs font-mono text-slate-400 sm:hidden mb-1">RESEARCH &amp; SYSTEMS</div>
+<h3 class="text-lg font-bold text-white">AEGISNET &amp; EYE OSINT Frameworks</h3>
+<p class="text-xs font-mono text-slate-400 mt-1">Built intrusion detection architectures and OSINT intelligence correlation tools for autonomous threat evaluation.</p>
+</div>
+<!-- Timeline Node 4 -->
+<div class="relative pl-8 group">
+<div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-bg border-2 border-cyan-400 group-hover:bg-cyan-400 transition-colors"></div>
+<span class="hidden sm:block absolute -left-36 top-1 text-xs font-mono text-slate-400">CO-FOUNDER</span>
+<div class="text-xs font-mono text-slate-400 sm:hidden mb-1">CO-FOUNDER</div>
+<h3 class="text-lg font-bold text-white">Chinar Roots Inception</h3>
+<p class="text-xs font-mono text-slate-400 mt-1">Established regional provenance pipeline preserving Kashmiri craft authenticity with modern direct-to-consumer logistics.</p>
+</div>
+<!-- Timeline Node 5 -->
+<div class="relative pl-8 group">
+<div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-bg border-2 border-emerald-400 group-hover:bg-emerald-400 transition-colors"></div>
+<span class="hidden sm:block absolute -left-36 top-1 text-xs font-mono text-slate-400">HARDWARE EXPLOITS</span>
+<div class="text-xs font-mono text-slate-400 sm:hidden mb-1">HARDWARE EXPLOITS</div>
+<h3 class="text-lg font-bold text-white">Jio Telco CPE Exploitation &amp; Sovereign Homelab</h3>
+<p class="text-xs font-mono text-slate-400 mt-1">Reverse engineered bootloader protections on locked 5G routers and television set-top boxes, flashing custom Linux and OpenWrt.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: TimelineTrajectorySection -->
+<!-- BEGIN: NowSection -->
+<section class="py-16 border-b border-brand-border/60 bg-brand-surface/40" data-purpose="now-active-tiles">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center space-x-2 text-xs font-mono text-slate-400 mb-6">
+<span class="w-2.5 h-2.5 rounded-full bg-brand-rose animate-ping"></span>
+<span class="text-white font-bold tracking-wide uppercase">NOW // Currently Building &amp; Deploying:</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="p-4 rounded-lg bg-brand-card border border-brand-border flex items-start space-x-3">
+<div class="w-2 h-2 rounded-full bg-brand-purple mt-1.5 shrink-0"></div>
+<div>
+<div class="text-xs font-mono font-semibold text-white">AEGISNET Prototype</div>
+<p class="text-[11px] text-slate-400 mt-1">Fine-tuning kernel-level network anomaly packet dropping rules.</p>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-brand-card border border-brand-border flex items-start space-x-3">
+<div class="w-2 h-2 rounded-full bg-brand-rose mt-1.5 shrink-0"></div>
+<div>
+<div class="text-xs font-mono font-semibold text-white">EYE OSINT Platform</div>
+<p class="text-[11px] text-slate-400 mt-1">Extending graph relationship algorithms for public footprint analysis.</p>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-brand-card border border-brand-border flex items-start space-x-3">
+<div class="w-2 h-2 rounded-full bg-cyan-400 mt-1.5 shrink-0"></div>
+<div>
+<div class="text-xs font-mono font-semibold text-white">Router &amp; STB Firmware</div>
+<p class="text-[11px] text-slate-400 mt-1">Compiling bare OpenWrt kernels for proprietary ARM telco modems.</p>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-brand-card border border-brand-border flex items-start space-x-3">
+<div class="w-2 h-2 rounded-full bg-emerald-400 mt-1.5 shrink-0"></div>
+<div>
+<div class="text-xs font-mono font-semibold text-white">Chinar Roots Scale</div>
+<p class="text-[11px] text-slate-400 mt-1">Packaging Kashmiri artisan transparency workflows and origin tokens.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: NowSection -->
+<!-- BEGIN: ContactSection -->
+<section class="py-24 relative overflow-hidden text-center" data-purpose="contact-terminal" id="contact">
+<div class="absolute inset-0 bg-radial-glow pointer-events-none"></div>
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="inline-block font-mono text-xs text-brand-rose tracking-widest uppercase mb-4">// direct contact</div>
+<h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
+          Have an audacious challenge or venture in mind?
+        </h2>
+<p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto mb-10 font-light">
+          Open for high-impact cybersecurity, embedded engineering roles, corporate collaborations, and venture consultations.
+        </p>
+<!-- Giant Interactive Email Focal Point -->
+<div class="mb-8">
+<a class="text-2xl sm:text-4xl md:text-5xl font-mono font-bold text-white hover:text-brand-purple transition-colors break-all underline decoration-brand-purple/40 hover:decoration-brand-purple" href="mailto:kashifrather54@gmail.com">
+            kashifrather54@gmail.com
+          </a>
+</div>
+<!-- Action Row -->
+<div class="flex flex-wrap justify-center gap-4">
+<a class="px-6 py-3 rounded bg-brand-purple hover:bg-brand-purple/90 text-white font-mono text-xs font-semibold tracking-wider transition-all shadow-lg shadow-brand-purple/30 flex items-center space-x-2" href="mailto:kashifrather54@gmail.com">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>SEND MESSAGE</span>
+</a>
+<button class="px-6 py-3 rounded border border-brand-border bg-brand-surface hover:bg-brand-card text-slate-300 font-mono text-xs tracking-wider transition-all flex items-center space-x-2" id="copy-email-btn" type="button">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span id="copy-btn-text">COPY EMAIL</span>
+</button>
+</div>
+<!-- GPG Handshake Prompt -->
+<div class="mt-8 font-mono text-[11px] text-slate-500">
+          PGP Key &amp; Encrypted Handshake available upon request. Average response time &lt; 24h.
+        </div>
+</div>
+</section>
+<!-- END: ContactSection -->
+</main>
+<!-- BEGIN: MainFooter -->
+<footer class="border-t border-brand-border/60 bg-brand-bg py-8 font-mono text-xs text-slate-500">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+<div>
+<span class="text-slate-300">© 2025 Mohammad Kashif Rather</span>
+<span class="mx-2">/</span>
+<span>Srinagar, Kashmir</span>
+</div>
+<div class="flex items-center space-x-6">
+<a class="hover:text-white transition-colors" href="https://github.com" rel="noopener noreferrer" target="_blank">GitHub</a>
+<a class="hover:text-white transition-colors" href="https://linkedin.com" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+<a class="hover:text-white transition-colors" href="https://instagram.com" rel="noopener noreferrer" target="_blank">Instagram</a>
+</div>
+<div class="flex items-center space-x-4">
+<span>built with caffeine and UART</span>
+<a class="text-brand-purple hover:underline" href="#">↑ Top</a>
+</div>
+</div>
+</footer>
+<!-- END: MainFooter -->
+<!-- BEGIN: InteractiveTopologyScript -->
+<script data-purpose="canvas-topology-simulation">
+    // Interactive Network Topology Animation on Hero Canvas
+    (function initCanvasTopology() {
+      const canvas = document.getElementById('hero-topology');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      let nodes = [];
+      const nodeCount = 28;
+      const mouse = { x: null, y: null, radius: 110 };
+
+      function resize() {
+        width = canvas.width = canvas.parentElement.clientWidth;
+        height = canvas.height = canvas.parentElement.clientHeight;
+        createNodes();
+      }
+
+      function createNodes() {
+        nodes = [];
+        for (let i = 0; i < nodeCount; i++) {
+          nodes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.7,
+            vy: (Math.random() - 0.5) * 0.7,
+            radius: Math.random() * 2 + 1.5,
+            color: i % 4 === 0 ? '#f43f5e' : (i % 3 === 0 ? '#06b6d4' : '#8b5cf6')
+          });
+        }
+      }
+
+      canvas.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      });
+
+      canvas.addEventListener('mouseleave', () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Connect nodes to each other
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const dx = nodes[i].x - nodes[j].x;
+            const dy = nodes[i].y - nodes[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+
+            if (dist < 85) {
+              ctx.strokeStyle = `rgba(139, 92, 246, ${1 - dist / 85 * 0.85})`;
+              ctx.lineWidth = 0.6;
+              ctx.beginPath();
+              ctx.moveTo(nodes[i].x, nodes[i].y);
+              ctx.lineTo(nodes[j].x, nodes[j].y);
+              ctx.stroke();
+            }
+          }
+
+          // Connect to mouse interaction
+          if (mouse.x !== null && mouse.y !== null) {
+            const mdx = nodes[i].x - mouse.x;
+            const mdy = nodes[i].y - mouse.y;
+            const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+            if (mdist < mouse.radius) {
+              ctx.strokeStyle = `rgba(244, 63, 94, ${1 - mdist / mouse.radius})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(nodes[i].x, nodes[i].y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.stroke();
+            }
+          }
+
+          // Draw node dots
+          ctx.fillStyle = nodes[i].color;
+          ctx.beginPath();
+          ctx.arc(nodes[i].x, nodes[i].y, nodes[i].radius, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Move
+          nodes[i].x += nodes[i].vx;
+          nodes[i].y += nodes[i].vy;
+
+          if (nodes[i].x < 0 || nodes[i].x > width) nodes[i].vx *= -1;
+          if (nodes[i].y < 0 || nodes[i].y > height) nodes[i].vy *= -1;
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      animate();
+    })();
+  </script>
+<!-- END: InteractiveTopologyScript -->
+<!-- BEGIN: UIInteractivityScript -->
+<script data-purpose="ui-interactions">
+    // 1. Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const progressBar = document.getElementById('scroll-progress');
+      if (progressBar) progressBar.style.width = scrolled + '%';
+    });
+
+    // 2. Typewriter Effect in Hero
+    const roles = [
+      "Networking Engineer",
+      "Cybersecurity Expert",
+      "Embedded Systems Engineer",
+      "Founder & CEO, Zykash Pharma"
+    ];
+    let roleIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typeElement = document.getElementById('typewriter-text');
+
+    function typeLoop() {
+      if (!typeElement) return;
+      const currentRole = roles[roleIndex];
+
+      if (isDeleting) {
+        typeElement.textContent = currentRole.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        typeElement.textContent = currentRole.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let speed = isDeleting ? 40 : 80;
+
+      if (!isDeleting && charIndex === currentRole.length) {
+        speed = 2000;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        speed = 500;
+      }
+
+      setTimeout(typeLoop, speed);
+    }
+    document.addEventListener('DOMContentLoaded', typeLoop);
+
+    // 3. Mobile Navigation Drawer Toggle
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileToggle && mobileMenu) {
+      mobileToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      // Close on navigation
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+    }
+
+    // 4. One-Click Email Copy Feedback
+    const copyBtn = document.getElementById('copy-email-btn');
+    const copyBtnText = document.getElementById('copy-btn-text');
+    if (copyBtn && copyBtnText) {
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText('kashifrather54@gmail.com').then(() => {
+          copyBtnText.textContent = 'COPIED TO CLIPBOARD!';
+          copyBtn.classList.add('border-emerald-400', 'text-emerald-400');
+          setTimeout(() => {
+            copyBtnText.textContent = 'COPY EMAIL';
+            copyBtn.classList.remove('border-emerald-400', 'text-emerald-400');
+          }, 2400);
+        });
+      });
+    }
+  </script>
+<!-- END: UIInteractivityScript -->
+</body></html>
