@@ -75,9 +75,8 @@ export function HeroSection({ onOpenContactModal }: HeroSectionProps) {
             </div>
 
             <p className="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl font-light">
-              Engineer. Founder. Bare-metal security, embedded reverse engineering, and sovereign
-              self-hosted infrastructure. Specializing in hardware exploitation, deterministic
-              packet routing, and network defense architectures.
+              Computer science student and open-source developer. Building Python tools, defensive
+              network monitoring prototypes, embedded projects and self-hosted infrastructure.
             </p>
 
             <div className="p-4 rounded-lg bg-[#100e18] border border-[#232038] font-mono text-xs text-slate-400 space-y-1.5">
@@ -97,8 +96,8 @@ export function HeroSection({ onOpenContactModal }: HeroSectionProps) {
                 University of Kashmir
               </p>
               <p>
-                <span className="text-slate-500">Focus:</span> Low-level firmware mitigation &amp;
-                sovereign hardware nodes
+                <span className="text-slate-500">Focus:</span> Python tooling, embedded systems &amp;
+                self-hosted infrastructure
               </p>
             </div>
 
@@ -123,7 +122,7 @@ export function HeroSection({ onOpenContactModal }: HeroSectionProps) {
             <div className="pt-4 flex items-center space-x-6 text-xs font-mono text-slate-400">
               <span className="text-slate-600">// CONNECT:</span>
               <a
-                href="https://github.com"
+                href="https://github.com/thegreatkashif"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-[#8b5cf6] transition-colors"
@@ -131,7 +130,7 @@ export function HeroSection({ onOpenContactModal }: HeroSectionProps) {
                 GitHub
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/thegreatkashif/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-[#8b5cf6] transition-colors"
