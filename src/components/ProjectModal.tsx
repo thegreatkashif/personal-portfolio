@@ -109,6 +109,18 @@ export function ProjectModal({ item, onClose }: ProjectModalProps) {
               ))}
             </div>
 
+            {isProject && item.data.demoHref && (
+              <a
+                href={item.data.demoHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded border border-[#8b5cf6] text-slate-100 font-mono text-xs font-semibold"
+              >
+                Try live demo
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            )}
+
             {externalHref && (
               <a
                 href={externalHref}

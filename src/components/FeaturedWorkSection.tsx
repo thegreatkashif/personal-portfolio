@@ -14,7 +14,7 @@ const FILTERS: { id: ProjectCategory; label: string }[] = [
   { id: 'all', label: 'All Work' },
   { id: 'cybersecurity', label: 'Cybersecurity' },
   { id: 'embedded', label: 'Embedded & Silicon' },
-  { id: 'infrastructure', label: 'Infra & AI' },
+  { id: 'infrastructure', label: 'Infra, AI & Tools' },
 ];
 
 export function FeaturedWorkSection({ onSelectProject }: FeaturedWorkSectionProps) {
@@ -137,16 +137,29 @@ export function FeaturedWorkSection({ onSelectProject }: FeaturedWorkSectionProp
                         ))}
                       </div>
                       <div className="pt-6 flex flex-col gap-2">
-                        <a
-                          href={project.linkHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="w-full inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded bg-[#13111f] border border-[#232038] hover:border-[#8b5cf6] text-xs font-mono text-slate-200 transition-colors"
-                        >
-                          <span>{project.linkLabel}</span>
-                          <ArrowRight className="w-4 h-4" />
-                        </a>
+                        {project.linkHref ? (
+                          <a
+                            href={project.linkHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="w-full inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded bg-[#13111f] border border-[#232038] hover:border-[#8b5cf6] text-xs font-mono text-slate-200 transition-colors"
+                          >
+                            <span>{project.linkLabel}</span>
+                            <ArrowRight className="w-4 h-4" />
+                          </a>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onSelectProject(project);
+                            }}
+                            className="w-full px-4 py-2.5 rounded bg-[#13111f] border border-[#232038] hover:border-[#8b5cf6] text-xs font-mono text-slate-200"
+                          >
+                            Specs
+                          </button>
+                        )}
                       </div>
                     </div>
                   </div>

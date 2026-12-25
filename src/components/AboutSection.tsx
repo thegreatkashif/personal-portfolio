@@ -23,10 +23,10 @@ export function AboutSection() {
 
             <div className="space-y-4 text-slate-400 text-sm sm:text-base leading-relaxed font-light">
               <p>
-                I am a 22-year-old computer science engineer based in Srinagar, Kashmir, pursuing
+                I am a computer science student based in Srinagar, Kashmir, pursuing
                 my B.Tech at the University of Kashmir (Class of 2027). My technical focus centers
-                on bare-metal systems, embedded firmware reverse engineering, network security, and
-                sovereign self-hosted infrastructure.
+                on Python developer tools, embedded systems, defensive network security, and
+                self-hosted infrastructure.
               </p>
               <p>
                 Beyond raw code, I balance technical precision with commercial enterprise as the

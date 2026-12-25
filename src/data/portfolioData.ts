@@ -12,6 +12,7 @@ export interface FeaturedProject {
   linkLabel?: string;
   linkHref?: string;
   linkTone?: 'purple' | 'rose';
+  demoHref?: string;
   uptimeLabel?: string;
   category: Exclude<ProjectCategory, 'all'>;
   colSpan: '7' | '5' | '4' | '12';
@@ -34,7 +35,7 @@ export interface CompactBuild {
   stack: string;
   tagLabel: string;
   tagTone: 'purple' | 'cyan' | 'rose' | 'emerald';
-  href: string;
+  href?: string;
   details: {
     overview: string;
     architecture: string[];
@@ -84,7 +85,7 @@ export const ABOUT_FACTS = [
     indexTone: 'rose' as const,
     title: 'Chairman & CEO at Zykash Pharmaceuticals',
     description:
-      'Directing pharmaceutical enterprise operations, supply strategy, and technological modernization at age 22.',
+      'Directing pharmaceutical enterprise operations, supply strategy, and technological modernization.',
   },
   {
     index: '03 // CORE DISCIPLINE',
@@ -93,7 +94,7 @@ export const ABOUT_FACTS = [
     indexTone: 'cyan' as const,
     title: 'Embedded, Security & Self-Hosted Mesh',
     description:
-      'Hands-on flashing of proprietary telco CPEs, porting Linux/OpenWrt to locked ARM hardware, and maintaining private homelab clusters.',
+      'Hands-on Linux and OpenWrt networking, ESP32 experimentation, and self-hosted homelab projects.',
   },
 ];
 
@@ -104,11 +105,11 @@ export const EXPERTISE_PILLARS = [
     title: 'Networking Engineering',
     tone: 'purple' as const,
     description:
-      'Enterprise routing topologies, custom OpenWrt firmware integration, VLAN isolation, low-latency traffic steering, and high-availability self-hosted homelabs.',
+      'Networking and defensive monitoring projects with OpenWrt, local network segmentation, and self-hosted Linux services.',
     highlights: [
-      'BGP / OSPF / WireGuard Mesh',
-      'OpenWrt Custom Kernel Builds',
-      'VLAN Trunking & Zero-Trust LAN',
+      'Routing / WireGuard Mesh',
+      'OpenWrt Configuration',
+      'VLANs & Local Network Segmentation',
     ],
   },
   {
@@ -117,10 +118,10 @@ export const EXPERTISE_PILLARS = [
     title: 'Cybersecurity & OSINT',
     tone: 'rose' as const,
     description:
-      'Offensive & defensive security tooling, network intrusion detection systems (NIDS), packet inspection, steganographic cryptosystems, and automated intelligence correlation.',
+      'Defensive network monitoring tools, packet inspection, public-source research and applied cryptography experiments.',
     highlights: [
-      'eBPF Traffic Anomaly Engines',
-      'OSINT Surface Mapping Engines',
+      'Traffic Monitoring & Alert Review',
+      'Public-source research tools',
       'Steganography & Symmetric Ciphers',
     ],
   },
@@ -130,46 +131,75 @@ export const EXPERTISE_PILLARS = [
     title: 'Embedded Systems',
     tone: 'cyan' as const,
     description:
-      'Hardware hacking, serial bus extraction (UART/JTAG/SPI), locked bootloader exploitation, Armbian Linux porting on ARM TV boxes, and ESP32 telemetry hardware.',
+      'Embedded Linux, ESP32 telemetry hardware, and learning about common hardware interfaces.',
     highlights: [
-      'U-Boot / NAND Flash Memory Dumping',
+      'Embedded Linux',
       'UART / JTAG Hardware Interfacing',
-      'Bare-metal C & MicroPython Drivers',
+      'C / MicroPython Experiments',
     ],
   },
 ];
 
 export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
+    id: 'textclinic',
+    code: 'PROJ_00 // PYTHON',
+    badge: 'PYPI v0.2.0',
+    badgeTone: 'emerald',
+    title: 'TextClinic',
+    summary:
+      'Dependency-free Python library and CLI for detecting invisible Unicode characters and cleaning text with opt-in changes that preserve meaningful multilingual joiners and emoji.',
+    tags: ['Python', 'Unicode', 'CLI', 'Data Cleaning'],
+    footerCategory: 'DEVELOPER TOOLS',
+    linkLabel: 'View on GitHub',
+    linkHref: 'https://github.com/thegreatkashif/textclinic',
+    demoHref: 'https://thegreatkashif.github.io/textclinic/',
+    linkTone: 'purple',
+    category: 'infrastructure',
+    colSpan: '12',
+    details: {
+      overview:
+        'Inspect Unicode in text before modifying it. TextClinic reports invisible characters and supports selective cleanup and streaming scans; the browser playground runs locally.',
+      architecture: [
+        'Python library and command-line interface with no runtime dependencies',
+        'Separate inspection and opt-in cleanup APIs',
+        'Offline-capable Unicode playground with multilingual examples',
+      ],
+      impact: 'Version 0.2.0 published on PyPI with a public browser demo.',
+      specs: [
+        { key: 'Install', value: 'pip install textclinic' },
+        { key: 'Package', value: 'v0.2.0' },
+        { key: 'Runtime', value: 'Python 3.10+' },
+        { key: 'Focus', value: 'Unicode hygiene' },
+      ],
+    },
+  },
+  {
     id: 'aegisnet',
     code: 'PROJ_01 // SEC',
-    badge: 'ACTIVE PROTOCOL',
+    badge: 'PROTOTYPE',
     badgeTone: 'rose',
-    hasPulseDot: true,
     title: 'AEGISNET',
     summary:
-      'Next-generation automated network intrusion defense matrix and traffic anomaly detection node designed for low-latency network border isolation. Monitors kernel sockets directly via eBPF probes, dropping malicious synchronized floods before socket ingestion.',
-    tags: ['C / C++', 'eBPF', 'Packet Inspection', 'Zero-Trust'],
+      'Defensive network-monitoring command centre prototype for reviewing device inventory and Suricata EVE alerts in a homelab.',
+    tags: ['Python', 'FastAPI', 'SQLite', 'Suricata'],
     footerCategory: 'DEFENSIVE CYBERSECURITY',
-    linkLabel: 'View on GitHub',
-    linkHref: 'https://github.com',
-    linkTone: 'purple',
     category: 'cybersecurity',
     colSpan: '7',
     details: {
       overview:
-        'AEGISNET attaches directly to XDP (eXpress Data Path) and tc-ingress hooks inside the Linux kernel, inspecting L3/L4 headers at wire speed before sk_buff allocation occurs.',
+        'The prototype offers an offline dashboard and a token-protected API for importing and reviewing alerts. Continuous sensor ingestion and physical network deployment are not yet verified.',
       architecture: [
-        'XDP/eBPF ring-buffer telemetry pipeline exporting anomalous flow tuples to user-space control daemons',
-        'Dynamic SYN-flood & malformed packet mitigation dropping hostile frames in < 2 microseconds',
-        'Zero-trust WireGuard perimeter enforcement with automated peer quarantine policies',
+        'Manual Suricata EVE JSON import and duplicate filtering',
+        'FastAPI alert import and review endpoints backed by SQLite',
+        'Browser-local sample mode, inventory, checklist and alert review',
       ],
-      impact: 'Sub-millisecond border isolation tested under high-entropy SYN/UDP saturation bursts.',
+      impact: 'Offline dashboard smoke tests passed; live sensor integration remains planned.',
       specs: [
-        { key: 'Kernel Hook', value: 'XDP_DRV + eBPF Maps' },
-        { key: 'Language', value: 'C11 / C++20' },
-        { key: 'Target', value: 'Linux 6.x Edge Routers' },
-        { key: 'Mode', value: 'Inline Zero-Trust Filter' },
+        { key: 'Backend', value: 'Python / FastAPI' },
+        { key: 'Storage', value: 'SQLite' },
+        { key: 'Input', value: 'Suricata EVE JSON' },
+        { key: 'Mode', value: 'Prototype / Manual Import' },
       ],
     },
   },
@@ -179,59 +209,55 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     badge: 'RECON TOOL',
     badgeTone: 'purple',
     title: 'EYE OSINT',
-    summary:
-      'Advanced Open-Source Intelligence gathering framework for digital surface mapping, identity correlation, and footprint reconnaissance across high-entropy datasets.',
-    tags: ['Python', 'OSINT', 'API Harvest'],
+    summary: 'Public-source research workspace for reviewing source records, maps, cases and evidence references.',
+    tags: ['TypeScript', 'React', 'FastAPI', 'PostgreSQL'],
     footerCategory: 'INTELLIGENCE',
     linkLabel: 'Source',
-    linkHref: 'https://github.com',
+    linkHref: 'https://github.com/thegreatkashif/eye-osint',
     linkTone: 'purple',
     category: 'cybersecurity',
     colSpan: '5',
     details: {
-      overview:
-        'EYE OSINT automates passive attack-surface discovery by correlating DNS records, TLS certificate transparency logs, public repositories, and entity graphs into a unified reconnaissance dossier.',
+      overview: 'EYE OSINT combines public catalog search, geospatial visualization, and a case and evidence workspace.',
       architecture: [
-        'Asynchronous Python collector pool with rate-limited API adapters and proxy rotation',
-        'Entity resolution engine linking handles, emails, ASN blocks, and subdomain topologies',
-        'Exportable JSON and graph adjacency outputs for analyst review',
+        'Next.js and React case workspace with PostgreSQL storage',
+        'CesiumJS operations dashboard with public-source feeds and archived examples',
+        'FastAPI adapters and SQLite snapshots for temporary feed history',
       ],
-      impact: 'Reduces manual passive reconnaissance setup from hours to a single reproducible CLI invocation.',
+      impact: 'Supports source review and export of research briefs with citations.',
       specs: [
-        { key: 'Runtime', value: 'Python 3.12 AsyncIO' },
-        { key: 'Modules', value: 'DNS / CT-Logs / Identity Graph' },
-        { key: 'Output', value: 'Structured JSON & GraphML' },
-        { key: 'Focus', value: 'Passive Surface Mapping' },
+        { key: 'Frontend', value: 'Next.js / React / TypeScript' },
+        { key: 'Backend', value: 'FastAPI' },
+        { key: 'Data', value: 'PostgreSQL / SQLite' },
+        { key: 'Focus', value: 'Public-source research' },
       ],
     },
   },
   {
     id: 'homelab-cluster',
     code: 'PROJ_03',
-    badge: '24/7 PRODUCTION',
+    badge: 'HOMELAB',
     badgeTone: 'emerald',
-    title: 'Homelab Cluster',
-    summary:
-      'Sovereign high-availability multi-node virtualization cluster hosting encrypted private storage, VPN tunnels, Pi-hole, and automated DNS routing.',
-    tags: ['Proxmox VE', 'Docker', 'WireGuard', 'ZFS'],
+    title: 'Homelab',
+    summary: 'A personal Linux homelab for experimenting with local services, networking, and self-hosted infrastructure.',
+    tags: ['Linux', 'Docker', 'WireGuard', 'OpenWrt'],
     footerCategory: 'INFRASTRUCTURE',
-    uptimeLabel: '99.98% UPTIME',
+    uptimeLabel: 'LAB PROJECT',
     category: 'infrastructure',
     colSpan: '4',
     details: {
-      overview:
-        'A sovereign self-hosted compute & storage cluster eliminating third-party cloud dependencies for DNS privacy, encrypted backups, CI runners, and internal service meshes.',
+      overview: 'A home lab for experimenting with network segmentation, local services and defensive monitoring.',
       architecture: [
-        'Proxmox VE hypervisor nodes backed by mirrored ZFS pools with automated snapshot replication',
-        'Segmented VLAN architecture isolating IoT, lab experiments, and core management planes',
-        'WireGuard site-to-site mesh with Pi-hole + Unbound recursive DNS validation',
+        'Debian server and Linux workstation',
+        'OpenWrt routing and managed-switch setup',
+        'WireGuard and Tailscale experiments',
       ],
-      impact: 'Sustained 99.98% operational uptime across continuous local power & ISP failover events.',
+      impact: 'A practical environment for testing infrastructure before any broader deployment.',
       specs: [
-        { key: 'Hypervisor', value: 'Proxmox VE 8.x' },
-        { key: 'Storage', value: 'ZFS Mirror + Automated Snapshots' },
-        { key: 'Mesh VPN', value: 'WireGuard Kernel Module' },
-        { key: 'DNS', value: 'Pi-hole + Unbound DNSSEC' },
+        { key: 'Host', value: 'Debian / Linux' },
+        { key: 'Network', value: 'OpenWrt' },
+        { key: 'Mesh VPN', value: 'WireGuard / Tailscale' },
+        { key: 'Focus', value: 'Home lab' },
       ],
     },
   },
@@ -241,98 +267,87 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     badge: 'AI LAB',
     badgeTone: 'purple',
     title: 'Wajeeha AI',
-    summary:
-      'Specialized machine intelligence copilot engineered for automated biomedical synthesis, localized language comprehension, and contextual knowledge extraction.',
-    tags: ['PyTorch', 'FastAPI', 'Transformers', 'Vector Embeddings'],
+    summary: 'Personal self-hosted AI assistant project with planning, memory, optional local or cloud models, and a CLI.',
+    tags: ['Python', 'Ollama', 'SQLite', 'Home Assistant'],
     footerCategory: 'NEURAL ARCHITECTURES',
     linkLabel: 'View on GitHub ↗',
-    linkHref: 'https://github.com',
+    linkHref: 'https://github.com/thegreatkashif/wajeeha-ai',
     linkTone: 'purple',
     category: 'infrastructure',
     colSpan: '4',
     details: {
-      overview:
-        'Wajeeha AI pairs dense semantic retrieval with domain-tuned transformer inference to synthesize pharmacological literature and regional linguistic queries.',
+      overview: 'Wajeeha AI explores a two-node assistant architecture using a laptop for model inference and a home server for optional home automation.',
       architecture: [
-        'FastAPI inference gateway orchestrating chunked vector retrieval and citation grounding',
-        'PyTorch embedding pipeline tuned for medical nomenclature and regional context',
-        'Low-latency streaming endpoint designed for private enterprise deployment',
+        'LLM router, planner and orchestrator',
+        'SQLite long-term memory and optional semantic retrieval',
+        'CLI and optional Home Assistant integration',
       ],
-      impact: 'Accelerates structured literature synthesis and formulation cross-referencing workflows.',
+      impact: 'An experimental assistant repository; not a deployed biomedical product.',
       specs: [
-        { key: 'ML Stack', value: 'PyTorch + Transformers' },
-        { key: 'API Layer', value: 'FastAPI + Async Streaming' },
-        { key: 'Retrieval', value: 'Hybrid Dense Vector Index' },
-        { key: 'Domain', value: 'Biomedical & Contextual NLP' },
+        { key: 'Runtime', value: 'Python' },
+        { key: 'Models', value: 'Ollama / optional cloud' },
+        { key: 'Memory', value: 'SQLite' },
+        { key: 'Interface', value: 'CLI' },
       ],
     },
   },
   {
     id: 'jioairfiber-openwrt',
     code: 'PROJ_05 // EMBEDDED',
-    badge: 'HARDWARE MOD',
+    badge: 'NETWORK LAB',
     badgeTone: 'rose',
-    title: 'JioAirFiber to OpenWrt',
-    summary:
-      'Low-level reverse engineering of locked proprietary JioAirFiber 5G CPE hardware, bypassing secure boot constraints to deploy full OpenWrt router firmware with root shell access.',
-    tags: ['OpenWrt', 'U-Boot', 'UART / SPI Flash', 'MIPS / ARM'],
+    title: 'OpenWrt Router Lab',
+    summary: 'Homelab experiments with open networking firmware and router configuration.',
+    tags: ['OpenWrt', 'Linux', 'Networking'],
     footerCategory: 'HARDWARE HACKING',
-    linkLabel: 'Writeup & Code ↗',
-    linkHref: 'https://github.com',
-    linkTone: 'rose',
     category: 'embedded',
     colSpan: '4',
     details: {
-      overview:
-        'Hardware-level teardown and firmware liberation of carrier-locked 5G CPE appliances, restoring full Linux networking control, SQM QoS, and WireGuard routing directly on the silicon.',
+      overview: 'A learning project exploring local routing, firewall configuration and OpenWrt networking.',
       architecture: [
-        'PCB probing to identify live 3.3V UART headers and SPI NOR/NAND flash pinouts',
-        'Full flash image extraction, SquashFS rootfs unpacking, and U-Boot environment recovery',
-        'Custom DTS (Device Tree Source) mapping Ethernet PHYs and wireless radios for OpenWrt',
+        'Local router configuration experiments',
+        'Network segmentation and service connectivity',
+        'Documentation of lab setup and learning',
       ],
-      impact: 'Unlocked root shell, custom VLAN trunking, and SQM bufferbloat mitigation on carrier hardware.',
+      impact: 'Personal study of Linux-based networking; no public repository published here.',
       specs: [
-        { key: 'Interface', value: 'UART 115200bps + SPI Programmer' },
-        { key: 'Bootloader', value: 'Patched U-Boot Env' },
-        { key: 'Firmware', value: 'Custom OpenWrt Build' },
-        { key: 'Architecture', value: 'ARM / MIPS SoC' },
+        { key: 'Firmware', value: 'OpenWrt' },
+        { key: 'Environment', value: 'Homelab' },
+        { key: 'Focus', value: 'Routing and firewall configuration' },
+        { key: 'Status', value: 'Learning project' },
       ],
     },
   },
   {
     id: 'jio-stb-armbian',
     code: 'PROJ_06 // EMBEDDED',
-    badge: 'FIRMWARE REVERSE',
+    badge: 'LINUX LAB',
     badgeTone: 'cyan',
-    title: 'Jio STB to Armbian Linux',
-    summary:
-      'Repurposed restricted Amlogic SoC Android TV set-top boxes into headless Armbian Linux mini-servers for edge compute, DNS ad-blocking, and micro-Kubernetes nodes. Bypassed OEM cryptographic locks via masked clock pin-shorting and custom Device Tree Blobs (DTB).',
-    tags: ['Armbian Linux', 'Device Tree (DTB)', 'eMMC Flashing', 'Amlogic'],
+    title: 'Armbian Edge Lab',
+    summary: 'An exploration of Linux on small ARM devices for potential low-power home infrastructure.',
+    tags: ['Armbian', 'Linux', 'ARM', 'Homelab'],
     footerCategory: 'FIRMWARE REVERSE',
-    linkLabel: 'GitHub Repo',
-    linkHref: 'https://github.com',
     category: 'embedded',
     colSpan: '12',
     isFullBanner: true,
     telemetryRows: [
-      { label: 'Clock Pin Mod:', value: 'PASSED', tone: 'emerald' },
-      { label: 'Kernel State:', value: 'Armbian 6.6 LTS', tone: 'emerald' },
-      { label: 'Deployment:', value: 'Edge Node', tone: 'purple' },
+      { label: 'Platform:', value: 'ARM Linux', tone: 'purple' },
+      { label: 'Focus:', value: 'Edge computing', tone: 'purple' },
+      { label: 'Status:', value: 'Exploration', tone: 'purple' },
     ],
     details: {
-      overview:
-        'Transformed locked-down Amlogic Android TV set-top boxes into silent, low-power Debian/Armbian Linux edge servers capable of running Docker workloads, Pi-hole, and telemetry daemons.',
+      overview: 'An experimental project exploring the possibilities of small ARM Linux systems.',
       architecture: [
-        'Triggered Amlogic MaskROM USB burn mode via eMMC CLK pin short-circuit during cold boot',
-        'Compiled custom Device Tree Blob (DTB) enabling Gigabit Ethernet, USB host, and thermal sensors',
-        'Flashed mainline Linux 6.6 LTS Armbian rootfs directly to internal eMMC storage',
+        'ARM Linux environment exploration',
+        'Potential local service hosting',
+        'Hardware and software compatibility research',
       ],
-      impact: 'Reclaimed commodity locked silicon into ~4W headless Linux edge compute nodes.',
+      impact: 'Learning about low-power home infrastructure; results are not independently benchmarked.',
       specs: [
-        { key: 'SoC Family', value: 'Amlogic ARM64' },
-        { key: 'Bypass Vector', value: 'eMMC MaskROM Clock Short' },
-        { key: 'Kernel', value: 'Armbian 6.6 LTS Mainline' },
-        { key: 'Role', value: 'Headless Edge Compute Node' },
+        { key: 'Platform', value: 'ARM' },
+        { key: 'OS', value: 'Armbian Linux' },
+        { key: 'Focus', value: 'Edge compute' },
+        { key: 'Status', value: 'Exploratory' },
       ],
     },
   },
@@ -343,23 +358,22 @@ export const COMPACT_BUILDS: CompactBuild[] = [
     id: 'pulse',
     index: '01',
     title: 'Pulse',
-    description:
-      'Lightweight real-time telemetry daemon and system vital monitor for embedded ARM nodes.',
-    stack: 'Rust / WebSockets',
-    tagLabel: 'v1.2 // Open Source',
+    description: 'Self-hosted network observability dashboard for live system metrics, local device discovery and host traffic visibility.',
+    stack: 'Python / TypeScript / WebSockets',
+    tagLabel: 'Open Source',
     tagTone: 'purple',
-    href: 'https://github.com',
+    href: 'https://github.com/thegreatkashif/Pulse',
     details: {
-      overview:
-        'A minimal static-binary telemetry agent built in Rust that streams CPU thermal zones, memory pressure, and interface packet counters over lightweight WebSockets.',
+      overview: 'Pulse visualizes real system and network data and explicitly labels unavailable measurements.',
       architecture: [
-        'Zero-allocation `/proc` and `/sys/class/thermal` poller with < 4MB RSS memory footprint',
-        'Async Tokio WebSocket broadcaster supporting multiple dashboard subscribers',
+        'Python system and network monitoring backend',
+        'Browser dashboard with live WebSocket metrics',
+        'SQLite storage and configurable retention',
       ],
       specs: [
-        { key: 'Language', value: 'Rust (Tokio)' },
-        { key: 'Footprint', value: '< 4 MB RAM' },
-        { key: 'Protocol', value: 'WebSocket JSON Frames' },
+        { key: 'Backend', value: 'Python 3.13+' },
+        { key: 'Frontend', value: 'TypeScript / Vite' },
+        { key: 'Storage', value: 'SQLite' },
       ],
     },
   },
@@ -367,23 +381,20 @@ export const COMPACT_BUILDS: CompactBuild[] = [
     id: 'gps-tracker',
     index: '02',
     title: 'GPS Tracker',
-    description:
-      'Self-contained cellular + GPS telemetry board built with ESP32 and Quectel LTE modules for cold-chain fleet logging.',
-    stack: 'ESP-IDF / C++ / MQTT',
-    tagLabel: 'Hardware Schematics',
+    description: 'An ESP32 and GPS learning project exploring location telemetry.',
+    stack: 'ESP32 / GPS',
+    tagLabel: 'Hardware Lab',
     tagTone: 'cyan',
-    href: 'https://github.com',
     details: {
-      overview:
-        'Designed for pharmaceutical cold-chain logistics, combining ESP32 sleep scheduling, Quectel LTE-M/NB-IoT uplink, and NMEA GNSS parsing.',
+      overview: 'A small hardware experiment exploring location data from a GPS sensor.',
       architecture: [
-        'Deep-sleep power state management with motion-triggered wake interrupts',
-        'TLS-encrypted MQTT batching with local SPIFFS ring-buffer fallback during cellular dead zones',
+        'ESP32 microcontroller and GPS input',
+        'Location display and telemetry experiments',
       ],
       specs: [
-        { key: 'MCU', value: 'ESP32-S3 (ESP-IDF)' },
-        { key: 'Modem', value: 'Quectel LTE + GNSS' },
-        { key: 'Transport', value: 'MQTTS over TLS 1.3' },
+        { key: 'MCU', value: 'ESP32' },
+        { key: 'Sensor', value: 'GPS' },
+        { key: 'Status', value: 'Learning project' },
       ],
     },
   },
@@ -391,23 +402,21 @@ export const COMPACT_BUILDS: CompactBuild[] = [
     id: 'deauthguard',
     index: '03',
     title: 'DeauthGuard',
-    description:
-      '802.11 management frame monitor detecting deauthentication attacks and Evil Twin rogue access points in real-time.',
-    stack: 'MicroPython / Raw Promiscuous',
+    description: 'Portable ESP32 detector for wireless deauthentication and disassociation bursts, with a Bluetooth dashboard.',
+    stack: 'ESP32 / Arduino / Web Bluetooth',
     tagLabel: 'Cybersecurity',
     tagTone: 'rose',
-    href: 'https://github.com',
+    href: 'https://github.com/thegreatkashif/deauthguard',
     details: {
-      overview:
-        'Continuously hops 2.4GHz channels in promiscuous monitor mode to catch anomalous 802.11 deauthentication/disassociation frame floods and BSSID spoofing.',
+      overview: 'Passively detects unusual bursts of wireless management frames for defensive monitoring.',
       architecture: [
-        'Raw IEEE 802.11 management frame parser filtering subtype 0x0C and 0x0A bursts',
-        'RSSI variance fingerprinting to flag cloned SSID Evil Twin access points',
+        'ESP32 firmware and rate-based detection',
+        'GPS tagging and browser dashboard over Bluetooth Low Energy',
       ],
       specs: [
-        { key: 'Layer', value: 'IEEE 802.11 MAC' },
-        { key: 'Runtime', value: 'MicroPython + Promiscuous Promisc Callback' },
-        { key: 'Detection', value: 'Deauth Floods & Evil Twin' },
+        { key: 'Platform', value: 'ESP32 / Arduino' },
+        { key: 'Interface', value: 'Web Bluetooth' },
+        { key: 'Focus', value: 'Passive wireless detection' },
       ],
     },
   },
@@ -415,23 +424,21 @@ export const COMPACT_BUILDS: CompactBuild[] = [
     id: 'stegocrypt',
     index: '04',
     title: 'StegoCrypt',
-    description:
-      'Cryptographic steganography tool embedding AES-256 encrypted payloads inside raw audio and lossless image frequency coefficients.',
-    stack: 'Python / NumPy / Cryptography',
+    description: 'Python tool for image steganography with optional password-based encryption.',
+    stack: 'Python / Pillow / NumPy',
     tagLabel: 'Security Lab',
     tagTone: 'purple',
-    href: 'https://github.com',
+    href: 'https://github.com/thegreatkashif/stegocrypt',
     details: {
-      overview:
-        'Combines authenticated AES-256-GCM encryption with pseudo-random DCT/LSB coefficient modulation to conceal payloads without statistical histogram distortion.',
+      overview: 'A demonstration of image steganography and optional encryption using lossless PNG images.',
       architecture: [
-        'Argon2id key derivation feeding deterministic PRNG embedding coordinates',
-        'NumPy vectorized frequency-domain embedding for WAV and PNG carriers',
+        'Python CLI for file and message encoding and decoding',
+        'Optional password-based encryption and image quality comparison',
       ],
       specs: [
-        { key: 'Cipher', value: 'AES-256-GCM + Argon2id' },
-        { key: 'Carriers', value: 'Lossless PNG / PCM WAV' },
-        { key: 'Stack', value: 'Python / NumPy' },
+        { key: 'Stack', value: 'Python' },
+        { key: 'Format', value: 'PNG' },
+        { key: 'Focus', value: 'Steganography demonstration' },
       ],
     },
   },
@@ -439,23 +446,21 @@ export const COMPACT_BUILDS: CompactBuild[] = [
     id: 'netprobe',
     index: '05',
     title: 'NetProbe',
-    description:
-      'Asynchronous subnet scanner and service banner grabber with automated CVE fingerprint cross-referencing.',
-    stack: 'Go / Async Sockets',
+    description: 'Python utility for authorized local-network discovery and service inventory.',
+    stack: 'Python / asyncio',
     tagLabel: 'Active Tool',
     tagTone: 'emerald',
-    href: 'https://github.com',
+    href: 'https://github.com/thegreatkashif/Netprobe',
     details: {
-      overview:
-        'High-concurrency Go network reconnaissance utility mapping live CIDR hosts, grabbing protocol banners, and matching exposed service versions against local CVE indexes.',
+      overview: 'NetProbe inventories hosts and services on networks the operator is authorized to inspect.',
       architecture: [
-        'Worker-pool goroutine scheduler with configurable SYN/TCP connect pacing',
-        'Protocol probers for SSH, HTTP/TLS, RTSP, and embedded Telnet/UPnP daemons',
+        'Asynchronous host and service discovery',
+        'JSON, CSV and HTML report export',
       ],
       specs: [
-        { key: 'Language', value: 'Go 1.23' },
-        { key: 'Concurrency', value: 'Bounded Goroutine Pool' },
-        { key: 'Capability', value: 'Banner Grab + CVE Match' },
+        { key: 'Language', value: 'Python 3.11+' },
+        { key: 'Concurrency', value: 'asyncio' },
+        { key: 'Outputs', value: 'JSON / CSV / HTML' },
       ],
     },
   },
@@ -543,10 +548,10 @@ export const TIMELINE_NODES: TimelineNode[] = [
   },
   {
     id: 'cpe-exploits',
-    period: 'HARDWARE EXPLOITS',
-    title: 'Jio Telco CPE Exploitation & Sovereign Homelab',
+    period: 'EMBEDDED SYSTEMS',
+    title: 'Embedded Linux & Homelab',
     description:
-      'Reverse engineered bootloader protections on locked 5G routers and television set-top boxes, flashing custom Linux and OpenWrt.',
+      'Exploring ARM Linux systems, OpenWrt networking, and local infrastructure.',
     tone: 'emerald',
   },
 ];
@@ -554,7 +559,7 @@ export const TIMELINE_NODES: TimelineNode[] = [
 export const NOW_ITEMS = [
   {
     title: 'AEGISNET Prototype',
-    description: 'Fine-tuning kernel-level network anomaly packet dropping rules.',
+    description: 'Improving alert review and planning live sensor integration for the homelab.',
     dotTone: 'purple' as const,
   },
   {
@@ -564,7 +569,7 @@ export const NOW_ITEMS = [
   },
   {
     title: 'Router & STB Firmware',
-    description: 'Compiling bare OpenWrt kernels for proprietary ARM telco modems.',
+    description: 'Exploring OpenWrt networking and small ARM Linux systems.',
     dotTone: 'cyan' as const,
   },
   {

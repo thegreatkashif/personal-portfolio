@@ -10,7 +10,7 @@ export function Footer() {
 
         <div className="flex items-center space-x-6">
           <a
-            href="https://github.com"
+            href="https://github.com/thegreatkashif"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-white transition-colors"
@@ -18,7 +18,7 @@ export function Footer() {
             GitHub
           </a>
           <a
-            href="https://linkedin.com"
+            href="https://www.linkedin.com/in/thegreatkashif/"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-white transition-colors"
@@ -26,7 +26,7 @@ export function Footer() {
             LinkedIn
           </a>
           <a
-            href="https://instagram.com"
+            href="https://www.instagram.com/w23k19/"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-white transition-colors"

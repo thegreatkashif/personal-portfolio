@@ -55,15 +55,19 @@ export function MoreBuildsSection({ onSelectBuild }: MoreBuildsSectionProps) {
 
               <div className="flex items-center space-x-4 text-slate-500 pl-8 md:pl-0 shrink-0">
                 <span className="text-slate-400">{build.stack}</span>
-                <a
-                  href={build.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  className={`${getTagColor(build.tagTone)} hover:underline whitespace-nowrap`}
-                >
-                  {build.tagLabel}
-                </a>
+                {build.href ? (
+                  <a
+                    href={build.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className={`${getTagColor(build.tagTone)} hover:underline whitespace-nowrap`}
+                  >
+                    {build.tagLabel}
+                  </a>
+                ) : (
+                  <span className={getTagColor(build.tagTone)}>{build.tagLabel}</span>
+                )}
               </div>
             </div>
           ))}
