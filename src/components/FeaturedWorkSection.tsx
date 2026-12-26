@@ -137,7 +137,7 @@ export function FeaturedWorkSection({ onSelectProject }: FeaturedWorkSectionProp
                         ))}
                       </div>
                       <div className="pt-6 flex flex-col gap-2">
-                        {project.linkHref ? (
+                        {project.linkHref && (
                           <a
                             href={project.linkHref}
                             target="_blank"
@@ -148,18 +148,19 @@ export function FeaturedWorkSection({ onSelectProject }: FeaturedWorkSectionProp
                             <span>{project.linkLabel}</span>
                             <ArrowRight className="w-4 h-4" />
                           </a>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onSelectProject(project);
-                            }}
-                            className="w-full px-4 py-2.5 rounded bg-[#13111f] border border-[#232038] hover:border-[#8b5cf6] text-xs font-mono text-slate-200"
-                          >
-                            Specs
-                          </button>
                         )}
+                        <button
+                          type="button"
+                          aria-label={`View specs for ${project.title}`}
+                          aria-haspopup="dialog"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onSelectProject(project);
+                          }}
+                          className="w-full px-4 py-2.5 rounded bg-[#13111f] border border-[#232038] hover:border-[#8b5cf6] text-xs font-mono text-slate-200 focus-visible:outline-2 focus-visible:outline-[#8b5cf6]"
+                        >
+                          Specs
+                        </button>
                       </div>
                     </div>
                   </div>
@@ -253,38 +254,39 @@ export function FeaturedWorkSection({ onSelectProject }: FeaturedWorkSectionProp
                 >
                   <span className="text-slate-500">{project.footerCategory}</span>
 
-                  {project.uptimeLabel ? (
-                    <span className="text-emerald-400">{project.uptimeLabel}</span>
-                  ) : (
-                    <div className="flex items-center space-x-3">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onSelectProject(project);
-                        }}
-                        className="text-slate-400 hover:text-white transition-colors"
+                  <div className="flex flex-wrap items-center gap-3">
+                    {project.uptimeLabel && (
+                      <span className="text-emerald-400">{project.uptimeLabel}</span>
+                    )}
+                    <button
+                      type="button"
+                      aria-label={`View specs for ${project.title}`}
+                      aria-haspopup="dialog"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onSelectProject(project);
+                      }}
+                      className="text-slate-400 hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-[#8b5cf6] rounded"
+                    >
+                      Specs
+                    </button>
+                    {project.linkHref && (
+                      <a
+                        href={project.linkHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className={`inline-flex items-center space-x-1 hover:underline ${
+                          project.linkTone === 'rose' ? 'text-[#f43f5e]' : 'text-[#8b5cf6]'
+                        }`}
                       >
-                        Specs
-                      </button>
-                      {project.linkHref && (
-                        <a
-                          href={project.linkHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className={`inline-flex items-center space-x-1 hover:underline ${
-                            project.linkTone === 'rose' ? 'text-[#f43f5e]' : 'text-[#8b5cf6]'
-                          }`}
-                        >
-                          <span>{project.linkLabel}</span>
-                          {!project.linkLabel?.includes('↗') && (
-                            <ExternalLink className="w-3.5 h-3.5" />
-                          )}
-                        </a>
-                      )}
-                    </div>
-                  )}
+                        <span>{project.linkLabel}</span>
+                        {!project.linkLabel?.includes('↗') && (
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        )}
+                      </a>
+                    )}
+                  </div>
                 </div>
               </article>
             );
