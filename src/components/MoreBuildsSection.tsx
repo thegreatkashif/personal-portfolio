@@ -33,15 +33,7 @@ export function MoreBuildsSection({ onSelectBuild }: MoreBuildsSectionProps) {
             <div
               key={build.id}
               onClick={() => onSelectBuild(build)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  onSelectBuild(build);
-                }
-              }}
-              className="py-4.5 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-[#100e18]/60 px-3 transition-colors cursor-pointer group focus-visible:outline-2 focus-visible:outline-[#8b5cf6]"
+              className="py-4.5 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-[#100e18]/60 px-3 transition-colors cursor-pointer group"
             >
               <div className="flex items-center space-x-4">
                 <span className="text-[#f43f5e] tabular-nums">{build.index}</span>
@@ -53,8 +45,20 @@ export function MoreBuildsSection({ onSelectBuild }: MoreBuildsSectionProps) {
                 </div>
               </div>
 
-              <div className="flex items-center space-x-4 text-slate-500 pl-8 md:pl-0 shrink-0">
+              <div className="flex flex-wrap items-center gap-4 text-slate-500 pl-8 md:pl-0">
                 <span className="text-slate-400">{build.stack}</span>
+                <button
+                  type="button"
+                  aria-label={`View specs for ${build.title}`}
+                  aria-haspopup="dialog"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onSelectBuild(build);
+                  }}
+                  className="text-slate-400 hover:text-white focus-visible:outline-2 focus-visible:outline-[#8b5cf6] rounded"
+                >
+                  Specs
+                </button>
                 {build.href ? (
                   <a
                     href={build.href}
