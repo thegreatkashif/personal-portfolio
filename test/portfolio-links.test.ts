@@ -39,6 +39,6 @@ test('TextClinic is featured with its package release and public demo', () => {
   const textclinic = FEATURED_PROJECTS[0];
   assert.equal(textclinic.id, 'textclinic');
   assert.equal(textclinic.demoHref, 'https://thegreatkashif.github.io/textclinic/');
-  assert.match(textclinic.badge, /v0\.2\.0/);
+  assert.match(textclinic.badge, /v0\.3\.0/);
   assert.ok(textclinic.details.specs.some(spec => spec.value === 'pip install textclinic'));
 });

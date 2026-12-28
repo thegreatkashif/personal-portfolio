@@ -52,9 +52,9 @@ export interface TimelineNode {
 }
 
 export const TYPEWRITER_ROLES = [
-  'Networking Engineer',
-  'Cybersecurity Expert',
-  'Embedded Systems Engineer',
+  'Python Developer',
+  'Open Source Contributor',
+  'Networking & Local AI',
   'Founder & CEO, Zykash Pharma',
 ];
 
@@ -144,7 +144,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     id: 'textclinic',
     code: 'PROJ_00 // PYTHON',
-    badge: 'PYPI v0.2.0',
+    badge: 'PYPI v0.3.0',
     badgeTone: 'emerald',
     title: 'TextClinic',
     summary:
@@ -165,10 +165,10 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
         'Separate inspection and opt-in cleanup APIs',
         'Offline-capable Unicode playground with multilingual examples',
       ],
-      impact: 'Version 0.2.0 published on PyPI with a public browser demo.',
+      impact: 'Version 0.3.0 published on PyPI with a public browser demo.',
       specs: [
         { key: 'Install', value: 'pip install textclinic' },
-        { key: 'Package', value: 'v0.2.0' },
+        { key: 'Package', value: 'v0.3.0' },
         { key: 'Runtime', value: 'Python 3.10+' },
         { key: 'Focus', value: 'Unicode hygiene' },
       ],
@@ -267,9 +267,9 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     badge: 'AI LAB',
     badgeTone: 'purple',
     title: 'Wajeeha AI',
-    summary: 'Personal self-hosted AI assistant project with planning, memory, optional local or cloud models, and a CLI.',
+    summary: 'Self-hosted Linux assistant with voice controls, memory, model routing and shell command confirmations.',
     tags: ['Python', 'Ollama', 'SQLite', 'Home Assistant'],
-    footerCategory: 'NEURAL ARCHITECTURES',
+    footerCategory: 'LOCAL AI',
     linkLabel: 'View on GitHub ↗',
     linkHref: 'https://github.com/thegreatkashif/wajeeha-ai',
     linkTone: 'purple',
@@ -282,7 +282,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
         'SQLite long-term memory and optional semantic retrieval',
         'CLI and optional Home Assistant integration',
       ],
-      impact: 'An experimental assistant repository; not a deployed biomedical product.',
+      impact: 'Voice input lets you start a task hands-free and review shell commands before execution.',
       specs: [
         { key: 'Runtime', value: 'Python' },
         { key: 'Models', value: 'Ollama / optional cloud' },

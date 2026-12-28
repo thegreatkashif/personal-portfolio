@@ -75,8 +75,8 @@ export function HeroSection({ onOpenContactModal }: HeroSectionProps) {
             </div>
 
             <p className="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl font-light">
-              Computer science student and open-source developer. Building Python tools, defensive
-              network monitoring prototypes, embedded projects and self-hosted infrastructure.
+              I build tools that run on your own devices. Helpmate helps you read documents offline,
+              netwhy diagnoses connection problems, and TextClinic finds invisible characters in text.
             </p>
 
             <div className="p-4 rounded-lg bg-[#100e18] border border-[#232038] font-mono text-xs text-slate-400 space-y-1.5">
@@ -96,17 +96,17 @@ export function HeroSection({ onOpenContactModal }: HeroSectionProps) {
                 University of Kashmir
               </p>
               <p>
-                <span className="text-slate-500">Focus:</span> Python tooling, embedded systems &amp;
-                self-hosted infrastructure
+                <span className="text-slate-500">Focus:</span> Python, networking &amp;
+                local AI
               </p>
             </div>
 
             <div className="flex flex-wrap gap-4 pt-2">
               <a
-                href="#work"
+                href="#open-source"
                 className="px-6 py-3 rounded bg-[#8b5cf6] hover:bg-[#8b5cf6]/90 text-white font-mono text-xs tracking-wider font-semibold transition-all duration-200 shadow-lg shadow-[#8b5cf6]/25 flex items-center space-x-2 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-white"
               >
-                <span>VIEW SELECTED WORK</span>
+                <span>EXPLORE OPEN SOURCE</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
 

@@ -26,7 +26,7 @@ export function Footer() {
             LinkedIn
           </a>
           <a
-            href="https://www.instagram.com/w23k19/"
+            href="https://www.instagram.com/kasshhhiiifff/"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-white transition-colors"

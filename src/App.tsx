@@ -1,3 +1,4 @@
+import { OpenSource } from './components/OpenSource';
 import { useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
@@ -34,6 +35,7 @@ export default function App() {
 
         <main>
           <HeroSection onOpenContactModal={() => setContactModalOpen(true)} />
+          <OpenSource />
           <AboutSection />
           <ExpertiseSection />
           <FeaturedWorkSection
