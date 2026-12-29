@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { ExternalLink, X } from 'lucide-react';
 import type { CompactBuild, FeaturedProject } from '../data/portfolioData';
 
@@ -12,14 +12,23 @@ interface ProjectModalProps {
 }
 
 export function ProjectModal({ item, onClose }: ProjectModalProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const isOpen = item !== null;
+
   useEffect(() => {
-    if (!item) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+    if (!isOpen) return;
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const opener = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+    dialog.showModal();
+
+    return () => {
+      dialog.close();
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [item, onClose]);
+  }, [isOpen]);
 
   if (!item) return null;
 
@@ -33,12 +42,18 @@ export function ProjectModal({ item, onClose }: ProjectModalProps) {
   const tags = isProject ? item.data.tags : item.data.stack.split(' / ');
 
   return (
-    <div
-      role="dialog"
+    <dialog
+      ref={dialogRef}
       aria-modal="true"
       aria-labelledby="project-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
-      onClick={onClose}
+      className="fixed inset-0 m-0 h-full w-full max-h-none max-w-none open:flex items-center justify-center p-4 bg-transparent text-slate-300 backdrop:bg-black/75 backdrop:backdrop-blur-sm"
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
     >
       <div
         className="w-full max-w-2xl rounded-2xl bg-[#100e18] border border-[#3b3558] shadow-2xl overflow-hidden"
@@ -135,6 +150,6 @@ export function ProjectModal({ item, onClose }: ProjectModalProps) {
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }
