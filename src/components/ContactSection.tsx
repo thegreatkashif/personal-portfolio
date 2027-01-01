@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Check, Copy, Mail, Send, Terminal, X } from 'lucide-react';
 
 interface ContactSectionProps {
@@ -20,15 +20,22 @@ export function ContactSection({
   const [subject, setSubject] = useState('Security / Embedded Engineering Inquiry');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     if (!modalOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onCloseModal();
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const opener = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+
+    dialog.showModal();
+    return () => {
+      dialog.close();
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [modalOpen, onCloseModal]);
+  }, [modalOpen]);
 
   const handleCopyEmail = async () => {
     try {
@@ -128,15 +135,21 @@ export function ContactSection({
       </section>
 
       {modalOpen && (
-        <div
-          role="dialog"
+        <dialog
+          ref={dialogRef}
           aria-modal="true"
           aria-labelledby="contact-terminal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
-          onClick={resetAndClose}
+          className="fixed inset-0 m-0 h-full w-full max-h-none max-w-none open:flex items-center justify-center p-4 bg-transparent text-slate-300 backdrop:bg-black/75 backdrop:backdrop-blur-sm"
+          onCancel={(event) => {
+            event.preventDefault();
+            resetAndClose();
+          }}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) resetAndClose();
+          }}
         >
           <div
-            className="w-full max-w-lg rounded-2xl bg-[#100e18] border border-[#3b3558] shadow-2xl overflow-hidden text-left"
+            className="w-full max-w-lg rounded-2xl bg-[#100e18] border border-[#3b3558] shadow-2xl max-h-full overflow-y-auto text-left"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#232038] bg-[#13111f]">
@@ -148,7 +161,7 @@ export function ContactSection({
                 type="button"
                 onClick={resetAndClose}
                 aria-label="Close contact terminal"
-                className="p-1.5 rounded text-slate-400 hover:text-white hover:bg-[#232038]/60 transition-colors"
+                className="p-1.5 rounded text-slate-400 hover:text-white hover:bg-[#232038]/60 transition-colors focus-visible:outline-2 focus-visible:outline-[#8b5cf6]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -282,7 +295,7 @@ export function ContactSection({
               )}
             </form>
           </div>
-        </div>
+        </dialog>
       )}
     </>
   );
