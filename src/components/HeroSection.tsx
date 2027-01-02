@@ -2,48 +2,15 @@ import { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { TYPEWRITER_ROLES } from '../data/portfolioData';
 import { TopologyCanvas } from './TopologyCanvas';
+import { startRoleTypewriter } from './roleTypewriter';
 
 interface HeroSectionProps {
   onOpenContactModal: () => void;
 }
 
 export function HeroSection({ onOpenContactModal }: HeroSectionProps) {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [charIndex, setCharIndex] = useState(TYPEWRITER_ROLES[0].length);
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-    if (prefersReducedMotion) return;
-
-    const currentRole = TYPEWRITER_ROLES[roleIndex];
-    let timeoutDuration = isDeleting ? 40 : 80;
-
-    if (!isDeleting && charIndex === currentRole.length) {
-      timeoutDuration = 2000;
-    } else if (isDeleting && charIndex === 0) {
-      timeoutDuration = 450;
-    }
-
-    const timer = window.setTimeout(() => {
-      if (!isDeleting && charIndex === currentRole.length) {
-        setIsDeleting(true);
-      } else if (isDeleting && charIndex === 0) {
-        setIsDeleting(false);
-        setRoleIndex((prev) => (prev + 1) % TYPEWRITER_ROLES.length);
-      } else if (isDeleting) {
-        setCharIndex((prev) => prev - 1);
-      } else {
-        setCharIndex((prev) => prev + 1);
-      }
-    }, timeoutDuration);
-
-    return () => window.clearTimeout(timer);
-  }, [charIndex, isDeleting, roleIndex]);
-
-  const currentText = TYPEWRITER_ROLES[roleIndex].substring(0, charIndex);
+  const [currentText, setCurrentText] = useState(TYPEWRITER_ROLES[0]);
+  useEffect(() => startRoleTypewriter(setCurrentText), []);
 
   return (
     <section
@@ -70,7 +37,8 @@ export function HeroSection({ onOpenContactModal }: HeroSectionProps) {
             </h1>
 
             <div className="font-mono text-lg sm:text-2xl text-slate-200 font-medium min-h-[36px] flex items-center">
-              <span className="text-[#8b5cf6]">{currentText}</span>
+              <span className="sr-only">{TYPEWRITER_ROLES.join(" · ")}</span>
+              <span className="text-[#8b5cf6]" aria-hidden="true">{currentText}</span>
               <span className="terminal-caret ml-0.5" aria-hidden="true" />
             </div>
 
