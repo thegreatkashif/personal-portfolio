@@ -9,132 +9,145 @@ interface NodePoint {
   color: string;
 }
 
+export function startTopologyCanvas(canvas: HTMLCanvasElement, view: Window = window) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const motionPreference = view.matchMedia('(prefers-reduced-motion: reduce)');
+
+  let width = 0;
+  let height = 0;
+  let nodes: NodePoint[] = [];
+  let animationId: number | null = null;
+  const nodeCount = 28;
+  const mouse: { x: number | null; y: number | null; radius: number } = {
+    x: null,
+    y: null,
+    radius: 115,
+  };
+
+  const createNodes = () => {
+    nodes = [];
+    for (let i = 0; i < nodeCount; i++) {
+      nodes.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.7,
+        vy: (Math.random() - 0.5) * 0.7,
+        radius: Math.random() * 2 + 1.5,
+        color: i % 4 === 0 ? '#f43f5e' : i % 3 === 0 ? '#06b6d4' : '#8b5cf6',
+      });
+    }
+  };
+
+  const resize = () => {
+    const parent = canvas.parentElement;
+    if (!parent) return;
+    const dpr = Math.min(view.devicePixelRatio || 1, 2);
+    width = parent.clientWidth;
+    height = parent.clientHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    createNodes();
+  };
+
+  const handleMouseMove = (e: MouseEvent) => {
+    const rect = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+  };
+
+  const handleMouseLeave = () => {
+    mouse.x = null;
+    mouse.y = null;
+  };
+
+  const drawFrame = () => {
+    ctx.clearRect(0, 0, width, height);
+
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = nodes[i].x - nodes[j].x;
+        const dy = nodes[i].y - nodes[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < 85) {
+          ctx.strokeStyle = `rgba(139, 92, 246, ${Math.max(0.06, 1 - (dist / 85) * 0.85)})`;
+          ctx.lineWidth = 0.65;
+          ctx.beginPath();
+          ctx.moveTo(nodes[i].x, nodes[i].y);
+          ctx.lineTo(nodes[j].x, nodes[j].y);
+          ctx.stroke();
+        }
+      }
+
+      if (mouse.x !== null && mouse.y !== null) {
+        const mdx = nodes[i].x - mouse.x;
+        const mdy = nodes[i].y - mouse.y;
+        const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+        if (mdist < mouse.radius) {
+          ctx.strokeStyle = `rgba(244, 63, 94, ${1 - mdist / mouse.radius})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(nodes[i].x, nodes[i].y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.stroke();
+        }
+      }
+
+      ctx.fillStyle = nodes[i].color;
+      ctx.beginPath();
+      ctx.arc(nodes[i].x, nodes[i].y, nodes[i].radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (!motionPreference.matches) {
+        nodes[i].x += nodes[i].vx;
+        nodes[i].y += nodes[i].vy;
+
+        if (nodes[i].x < 0 || nodes[i].x > width) nodes[i].vx *= -1;
+        if (nodes[i].y < 0 || nodes[i].y > height) nodes[i].vy *= -1;
+      }
+    }
+
+    if (!motionPreference.matches) {
+      animationId = view.requestAnimationFrame(drawFrame);
+    }
+  };
+
+  const redraw = () => {
+    if (animationId !== null) view.cancelAnimationFrame(animationId);
+    animationId = null;
+    drawFrame();
+  };
+
+  const handleResize = () => {
+    resize();
+    // Resetting dimensions clears the bitmap, including static reduced-motion frames.
+    redraw();
+  };
+
+  canvas.addEventListener('mousemove', handleMouseMove);
+  canvas.addEventListener('mouseleave', handleMouseLeave);
+  view.addEventListener('resize', handleResize);
+  motionPreference.addEventListener('change', redraw);
+
+  handleResize();
+
+  return () => {
+    if (animationId !== null) view.cancelAnimationFrame(animationId);
+    canvas.removeEventListener('mousemove', handleMouseMove);
+    canvas.removeEventListener('mouseleave', handleMouseLeave);
+    view.removeEventListener('resize', handleResize);
+    motionPreference.removeEventListener('change', redraw);
+  };
+}
+
 export function TopologyCanvas() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-
-    let width = 0;
-    let height = 0;
-    let nodes: NodePoint[] = [];
-    let animationId = 0;
-    const nodeCount = 28;
-    const mouse: { x: number | null; y: number | null; radius: number } = {
-      x: null,
-      y: null,
-      radius: 115,
-    };
-
-    const createNodes = () => {
-      nodes = [];
-      for (let i = 0; i < nodeCount; i++) {
-        nodes.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.7,
-          vy: (Math.random() - 0.5) * 0.7,
-          radius: Math.random() * 2 + 1.5,
-          color: i % 4 === 0 ? '#f43f5e' : i % 3 === 0 ? '#06b6d4' : '#8b5cf6',
-        });
-      }
-    };
-
-    const resize = () => {
-      const parent = canvas.parentElement;
-      if (!parent) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = parent.clientWidth;
-      height = parent.clientHeight;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      createNodes();
-    };
-
-    const handleMouseMove = (e: MouseEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
-    };
-
-    const handleMouseLeave = () => {
-      mouse.x = null;
-      mouse.y = null;
-    };
-
-    const drawFrame = () => {
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = 0; i < nodes.length; i++) {
-        for (let j = i + 1; j < nodes.length; j++) {
-          const dx = nodes[i].x - nodes[j].x;
-          const dy = nodes[i].y - nodes[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < 85) {
-            ctx.strokeStyle = `rgba(139, 92, 246, ${Math.max(0.06, 1 - (dist / 85) * 0.85)})`;
-            ctx.lineWidth = 0.65;
-            ctx.beginPath();
-            ctx.moveTo(nodes[i].x, nodes[i].y);
-            ctx.lineTo(nodes[j].x, nodes[j].y);
-            ctx.stroke();
-          }
-        }
-
-        if (mouse.x !== null && mouse.y !== null) {
-          const mdx = nodes[i].x - mouse.x;
-          const mdy = nodes[i].y - mouse.y;
-          const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
-          if (mdist < mouse.radius) {
-            ctx.strokeStyle = `rgba(244, 63, 94, ${1 - mdist / mouse.radius})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(nodes[i].x, nodes[i].y);
-            ctx.lineTo(mouse.x, mouse.y);
-            ctx.stroke();
-          }
-        }
-
-        ctx.fillStyle = nodes[i].color;
-        ctx.beginPath();
-        ctx.arc(nodes[i].x, nodes[i].y, nodes[i].radius, 0, Math.PI * 2);
-        ctx.fill();
-
-        if (!prefersReducedMotion) {
-          nodes[i].x += nodes[i].vx;
-          nodes[i].y += nodes[i].vy;
-
-          if (nodes[i].x < 0 || nodes[i].x > width) nodes[i].vx *= -1;
-          if (nodes[i].y < 0 || nodes[i].y > height) nodes[i].vy *= -1;
-        }
-      }
-
-      if (!prefersReducedMotion) {
-        animationId = requestAnimationFrame(drawFrame);
-      }
-    };
-
-    canvas.addEventListener('mousemove', handleMouseMove);
-    canvas.addEventListener('mouseleave', handleMouseLeave);
-    window.addEventListener('resize', resize);
-
-    resize();
-    drawFrame();
-
-    return () => {
-      cancelAnimationFrame(animationId);
-      canvas.removeEventListener('mousemove', handleMouseMove);
-      canvas.removeEventListener('mouseleave', handleMouseLeave);
-      window.removeEventListener('resize', resize);
-    };
+    if (canvasRef.current) return startTopologyCanvas(canvasRef.current);
   }, []);
 
   return (
